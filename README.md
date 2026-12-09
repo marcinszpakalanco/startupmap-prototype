@@ -27,3 +27,12 @@ CMS scenarios: press `?`, or open one directly, e.g. `/cms?screen=share-viewers`
 | `src/styles/copilot.css` | Copilot styles, scoped under `.cp` |
 
 Built with React and React Aria Components (CMS pickers, menus, dialogs).
+
+## New post flow (Figma "Post creation")
+
+- `/cms` — posts list (CMS home). `+` opens a new post at `/cms/new`.
+- New post: Title, the properties section, "Start writing here...". Enter makes a new paragraph; `/` on an empty line opens the block menu (Section, Image; the other blocks show a toast).
+- Image block: upload (click or drop) → image + caption → hover actions (replace, full screen, crop, download, edit with AI, delete) → "Edit image" panel → generating blur → edited image.
+- ⋮ → Schedule… opens the "Schedule post" dialog with the date picker.
+- Back arrow returns to the list, where the post shows up at the top.
+- Code: `src/cms/Home.jsx` (list), `src/cms/Blocks.jsx` (body blocks), `ScheduleDialog` and `EditImagePanel` in `src/App.jsx`. Test: `node tools/flow-new-post.mjs`.

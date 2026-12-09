@@ -4,6 +4,8 @@ import {
   Modal, ModalOverlay, Dialog, Heading, Select, SelectValue, Switch, TooltipTrigger, Tooltip, OverlayArrow, ToggleButton,
 } from 'react-aria-components';
 import { Icon, Logo } from './icons.jsx';
+import Blocks, { newBlock, IMAGES, CAPTION } from './cms/Blocks.jsx';
+import Home, { SEED_ROWS } from './cms/Home.jsx';
 
 const cx = (...a) => a.filter(Boolean).join(' ');
 
@@ -46,7 +48,8 @@ const validSlug = (s) => {
 const token = () => { const c = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789'; const r = (n) => Array.from({ length: n }, () => c[Math.floor(Math.random() * c.length)]).join(''); return `${r(4)}-${r(4)}-${r(4)}`; };
 
 const D = (y, m, d, time = 9 * 60) => ({ y, m, d, time, tz: TZS[0] });
-const EMPTY_POST = { title: TITLE, author: null, date: null, funds: [], fundsTouched: false, slug: null, locked: false, tags: [], status: 'draft', dirty: false, authorRequired: false, share: { on: false, link: null, viewers: [] } };
+const bodyBlocks = (extra = []) => [{ id: 'b0', type: 'p', text: BODY }, ...extra];
+const EMPTY_POST = { blocks: bodyBlocks(), title: TITLE, author: null, date: null, funds: [], fundsTouched: false, slug: null, locked: false, tags: [], status: 'draft', dirty: false, authorRequired: false, share: { on: false, link: null, viewers: [] } };
 const FILLED = { ...EMPTY_POST, slug: slugify(TITLE), slugAuto: false, author: 'ee', date: D(2026, 12, 8, 13 * 60 + 30), funds: ['AVCF5', 'AVCF6'], tags: ['Healthcare', 'AI'] };
 const PUBLISHED = { ...FILLED, status: 'published' };
 const LINK = '7kQ2-mR9x-a4Lp';
@@ -57,7 +60,19 @@ const VIEWERS = [
 ];
 
 // Every scenario of the Figma section. ?screen=<id> opens one; press ? for the list.
+const NEW_POST = { ...EMPTY_POST, title: '', blocks: [{ id: 'b0', type: 'p', text: '' }], isNew: true };
+const WRITTEN = { ...NEW_POST, title: TITLE, blocks: bodyBlocks() };
 export const PRESETS = {
+  list: { screen: 'home' },
+  new: { post: NEW_POST },
+  'new-written': { post: WRITTEN },
+  'new-slash': { post: { ...WRITTEN, blocks: bodyBlocks([{ id: 'b1', type: 'p', text: '/' }]) } },
+  'new-section': { post: { ...WRITTEN, blocks: bodyBlocks([{ id: 'b1', type: 'section', text: '' }]) } },
+  'image-upload': { post: { ...WRITTEN, blocks: bodyBlocks([{ id: 'b1', type: 'image', text: '' }]) } },
+  'image-added': { post: { ...WRITTEN, blocks: bodyBlocks([{ id: 'b1', type: 'image', text: CAPTION, src: IMAGES.machine }]) } },
+  'image-edit': { post: { ...WRITTEN, blocks: bodyBlocks([{ id: 'b1', type: 'image', text: CAPTION, src: IMAGES.machine }]) }, editImage: 'b1' },
+  'image-edited': { post: { ...WRITTEN, blocks: bodyBlocks([{ id: 'b1', type: 'image', text: CAPTION, src: IMAGES.robot }]) } },
+  'schedule-post': { post: { ...WRITTEN, author: 'ee', blocks: bodyBlocks([{ id: 'b1', type: 'image', text: CAPTION, src: IMAGES.robot }]) }, dialog: 'schedule' },
   editor: { post: EMPTY_POST },
   'author-open': { post: EMPTY_POST, editing: 'author' },
   'author-change': { post: { ...EMPTY_POST, author: 'ee' }, editing: 'author' },
@@ -91,6 +106,7 @@ export const PRESETS = {
   inactive: { post: PUBLISHED, screen: 'inactive' },
 };
 export const SCENARIOS = [
+  { group: 'New post', items: [['list', 'Posts list'], ['new', 'New post (empty)'], ['new-written', 'Title and text typed'], ['new-slash', '“/” block menu'], ['new-section', 'Section block'], ['image-upload', 'Image — upload'], ['image-added', 'Image added'], ['image-edit', 'Edit image with AI'], ['image-edited', 'Image edited'], ['schedule-post', 'Schedule post']] },
   { group: 'Editor', items: [['editor', 'All properties empty'], ['filled-draft', 'All properties filled']] },
   { group: 'Author', items: [['author-open', 'List opens'], ['author-change', 'Change or remove']] },
   { group: 'Date', items: [['date-open', 'Picker opens'], ['date-scheduled', 'Future date → Scheduled'], ['date-backdated', 'Past date (backdated)'], ['date-republish', 'Published, date changed']] },
@@ -381,13 +397,35 @@ function DialogBox({ isOpen, onClose, title, children, action, className }) {
   );
 }
 
+// ---------- navigation (Figma CMS screens) ----------
+function Nav({ onNavigate, onCms }) {
+  return (
+    <nav className="nav" aria-label="Main">
+      <div className="nav-top">
+        <a href="#" className="nav-logo" aria-label="Startupmap"><Logo /></a>
+        <span className="nav-collapse-space" aria-hidden="true" />
+      </div>
+      <div className="nav-list">
+        <a href="/" className="nav-item nav-item--copilot" onClick={(e) => { e.preventDefault(); onNavigate?.('copilot'); }}><span className="nav-ico nav-ico--stars"><Icon name="stars" /></span><span className="nav-text">Copilot</span>
+          <span className="nav-add" aria-hidden="true"><Icon name="plus-8" /></span></a>
+        <a href="#" className="nav-item"><span className="nav-ico"><Icon name="skyscrapers" /></span><span className="nav-text">Portfolio</span></a>
+        <a href="/cms" className="nav-item is-current" aria-current="page" onClick={(e) => { e.preventDefault(); onCms?.(); }}><span className="nav-ico"><Icon name="details" /></span><span className="nav-text">CMS</span></a>
+        <a href="#" className="nav-item"><span className="nav-ico"><Icon name="leafs" /></span><span className="nav-text">Dealflow</span></a>
+      </div>
+      <div className="nav-me"><Avatar photo="me" size={32} /></div>
+    </nav>
+  );
+}
+
 // ---------- editor ----------
-function Editor({ post, setPost, preset, toast, go, onNavigate }) {
+function Editor({ post, setPost, preset, toast, go, onNavigate, onBack }) {
   const [editing, setEditing] = useState(preset.editing || null);
   const [dialog, setDialog] = useState(preset.dialog || null);
   const [saved, setSaved] = useState('Autosaved 5m ago');
   const [menuOpen, setMenuOpen] = useState(!!preset.menu);
   const [urlHover, setUrlHover] = useState(false);
+  const [editImage, setEditImage] = useState(preset.editImage || null);
+  const [lightbox, setLightbox] = useState(null);
   const refs = { author: useRef(null), date: useRef(null), funds: useRef(null), tags: useRef(null) };
   const titleRef = useRef(null);
 
@@ -413,7 +451,7 @@ function Editor({ post, setPost, preset, toast, go, onNavigate }) {
   };
   const onMenu = (k) => {
     if (k === 'share') setDialog('share');
-    if (k === 'schedule') setEditing('date');
+    if (k === 'schedule') setDialog('schedule');
     if (k === 'preview') toast('Preview opened in a new tab');
     if (k === 'unpublish') { setPost((p) => ({ ...p, status: 'draft', dirty: false, share: { on: false, link: null, viewers: [] } })); toast('Unpublished'); }
     if (k === 'archive') { setPost((p) => ({ ...p, status: 'draft', dirty: false })); toast('Post archived'); }
@@ -423,25 +461,12 @@ function Editor({ post, setPost, preset, toast, go, onNavigate }) {
 
   return (
     <div className="app">
-      <nav className="nav" aria-label="Main">
-        <div className="nav-top">
-          <a href="#" className="nav-logo" aria-label="Startupmap"><Logo /></a>
-          <span className="nav-collapse-space" aria-hidden="true" />
-        </div>
-        <div className="nav-list">
-          <a href="/" className="nav-item nav-item--copilot" onClick={(e) => { e.preventDefault(); onNavigate?.('copilot'); }}><span className="nav-ico nav-ico--stars"><Icon name="stars" /></span><span className="nav-text">Copilot</span>
-            <span className="nav-add" aria-hidden="true"><Icon name="plus-8" /></span></a>
-          <a href="#" className="nav-item"><span className="nav-ico"><Icon name="skyscrapers" /></span><span className="nav-text">Portfolio</span></a>
-          <a href="/cms" className="nav-item is-current" aria-current="page" onClick={(e) => e.preventDefault()}><span className="nav-ico"><Icon name="details" /></span><span className="nav-text">CMS</span></a>
-          <a href="#" className="nav-item"><span className="nav-ico"><Icon name="leafs" /></span><span className="nav-text">Dealflow</span></a>
-        </div>
-        <div className="nav-me"><Avatar photo="me" size={32} /></div>
-      </nav>
+      <Nav onNavigate={onNavigate} onCms={onBack} />
 
       <div className="main">
         <header className="toolbar">
-          <RButton aria-label="Back to posts" className="btn-icon btn-icon--32 toolbar-back"><Icon name="arrow-left" /></RButton>
-          <span className="toolbar-title">{post.title || 'Untitled'}</span>
+          <RButton aria-label="Back to posts" className="btn-icon btn-icon--32 toolbar-back" onPress={onBack}><Icon name="arrow-left" /></RButton>
+          <span className="toolbar-title">{post.title || 'Add new entity'}</span>
           <div className="toolbar-right">
             <Badge tone={status[1]} key={status[0]} className="toolbar-status pop">{status[0]}</Badge>
             <span className="toolbar-saved" key={saved} aria-live="polite">{saved}</span>
@@ -464,7 +489,7 @@ function Editor({ post, setPost, preset, toast, go, onNavigate }) {
         </header>
 
         <main className="article">
-          <textarea ref={titleRef} aria-label="Title" className="article-title" rows={1} value={post.title}
+          <textarea ref={titleRef} aria-label="Title" placeholder="Title" autoFocus={!!post.isNew && !post.title} className="article-title" rows={1} value={post.title}
             onChange={(e) => update({ title: e.target.value.replace(/\n/g, ''), slug: post.locked ? slug : post.slug })} />
 
           <section className="props" aria-label="Post properties">
@@ -530,7 +555,8 @@ function Editor({ post, setPost, preset, toast, go, onNavigate }) {
             </PropRow>
           </section>
 
-          <p className="article-body">{BODY}</p>
+          <Blocks blocks={post.blocks} setBlocks={(fn) => setPost((p) => ({ ...p, blocks: typeof fn === 'function' ? fn(p.blocks) : fn, dirty: p.status === 'published' ? true : p.dirty }))}
+            toast={toast} editingImageId={editImage} onEditImage={setEditImage} onOpenImage={setLightbox} />
         </main>
       </div>
 
@@ -584,7 +610,126 @@ function Editor({ post, setPost, preset, toast, go, onNavigate }) {
         action={<RButton className="btn btn--40 btn--primary" onPress={() => { setPost((p) => ({ ...p, share: { on: false, link: null, viewers: [] } })); setDialog('share'); toast('Sharing turned off'); }}>Turn off</RButton>}>
         <p className="dialog-text dialog-text--20">The current link stops working right away, also for people who already opened it. If you turn sharing on again, a new link is created.</p>
       </DialogBox>
+
+      <ScheduleDialog isOpen={dialog === 'schedule'} value={post.date} onClose={() => setDialog(null)}
+        onSchedule={(d) => {
+          setDialog(null);
+          if (!post.author) { update({ date: d }); setTimeout(() => setDialog('blocked'), 160); return; }
+          setPost((p) => ({ ...p, date: d, status: 'published', dirty: false }));
+          toast(`Scheduled for ${fmtDate(d)}`);
+        }} />
+
+      {editImage && (
+        <EditImagePanel block={post.blocks.find((b) => b.id === editImage)} onClose={() => setEditImage(null)}
+          onSubmit={() => {
+            const id = editImage;
+            const setB = (patch) => setPost((p) => ({ ...p, blocks: p.blocks.map((b) => (b.id === id ? { ...b, ...patch } : b)) }));
+            setB({ generating: true });
+            setTimeout(() => { setB({ generating: false, src: IMAGES.robot }); toast('Image updated'); }, 2400);
+          }} />
+      )}
+      {lightbox && (
+        <ModalOverlay isOpen onOpenChange={(o) => !o && setLightbox(null)} isDismissable className="lightbox">
+          <Modal className="lightbox-modal"><Dialog aria-label="Image" className="lightbox-dialog">
+            <img src={lightbox} alt="" />
+            <RButton aria-label="Close" className="btn-icon btn-icon--40 btn-icon--round lightbox-close" onPress={() => setLightbox(null)}><Icon name="close" /></RButton>
+          </Dialog></Modal>
+        </ModalOverlay>
+      )}
     </div>
+  );
+}
+
+// Edit image with AI — side panel (Figma "Post creation / Image" 05–07)
+function EditImagePanel({ block, onClose, onSubmit }) {
+  const [v, setV] = useState('');
+  const ref = useRef(null);
+  useEffect(() => { ref.current?.focus(); }, []);
+  const send = () => { if (!v.trim() || block?.generating) return; onSubmit(v.trim()); setV(''); };
+  return (
+    <aside className="side-panel" aria-label="Edit image">
+      <div className="side-panel-head"><span className="side-panel-title">Edit image</span>
+        <RButton aria-label="Close" className="btn-icon btn-icon--48" onPress={onClose}><Icon name="close" size={20} /></RButton></div>
+      <div className="side-panel-body" />
+      <div className="ai-input" onClick={() => ref.current?.focus()}>
+        <div className="ai-input-top">
+          <span className="ai-input-label">Editing:</span>
+          {block?.src && <img className="ai-input-thumb" src={block.src} alt="" key={block.src} />}
+        </div>
+        <hr className="ai-input-divider" />
+        <div className="ai-input-bottom">
+          <textarea ref={ref} rows={2} value={v} onChange={(e) => setV(e.target.value)} placeholder="Provide feedback..." aria-label="Describe the change"
+            onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } if (e.key === 'Escape') onClose(); }} />
+          <div className="ai-input-buttons">
+            <RButton aria-label="Add a reference" className="btn-icon btn-icon--24 btn-icon--round"><Icon name="plus" size={12} /></RButton>
+            <RButton aria-label={v.trim() ? 'Send' : 'Dictate'} className="btn-icon btn-icon--24 btn-icon--round" onPress={send}><Icon name="mic-12" /></RButton>
+          </div>
+        </div>
+      </div>
+    </aside>
+  );
+}
+
+// Schedule post dialog (Figma "Post creation / Schedule" 03–04)
+function ScheduleDialog({ isOpen, value, onClose, onSchedule }) {
+  const [v, setV] = useState(value && isFuture(value) ? value : null);
+  const [open, setOpen] = useState(false);
+  const [raised, setRaised] = useState(false);
+  const fieldRef = useRef(null);
+  useEffect(() => { if (isOpen) { setV(value && isFuture(value) ? value : null); setOpen(false); setRaised(false); } }, [isOpen]);
+  // the picker is 558px tall: on short screens the dialog first slides up so the whole calendar fits
+  const openPicker = () => {
+    const need = 206 + 548; const centred = (innerHeight - 206) / 2;
+    if (innerHeight - need - 16 < centred) { setRaised(true); setTimeout(() => setOpen(true), 200); } else setOpen(true);
+  };
+  const closePicker = () => { setOpen(false); setRaised(false); };
+  const label = v ? `${t12(v.time)} ${MON[v.m - 1]} ${v.d}, ${v.y}` : 'Select date and time';
+  return (
+    <ModalOverlay isOpen={isOpen} onOpenChange={(o) => !o && onClose()} isDismissable={!open} className={cx('overlay overlay--schedule', raised && 'is-raised')}>
+      <Modal className="dialog dialog--schedule">
+        <Dialog className="dialog-inner">
+          <div className="dialog-top">
+            <Heading slot="title" className="dialog-title">Schedule post</Heading>
+            <RButton aria-label="Close" className="btn-icon btn-icon--40 dialog-close" onPress={onClose}><Icon name="close" /></RButton>
+          </div>
+          <div className="dialog-content dialog-content--schedule">
+            <RButton ref={fieldRef} className={cx('field-48', (open || raised) && 'is-active', v && 'is-filled')} onPress={openPicker} aria-haspopup="dialog" aria-expanded={open}>
+              <span className="field-48-text" key={label}>{label}</span>
+              <span className="field-48-icon"><Icon name="calendar" /></span>
+            </RButton>
+            {open && <SchedulePicker anchorRef={fieldRef} value={v} onCancel={closePicker} onApply={(d) => { setV(d); closePicker(); }} />}
+          </div>
+          <div className="dialog-bottom dialog-bottom--schedule">
+            <RButton className="btn btn--40 btn--primary btn--pad16" isDisabled={!v} onPress={() => onSchedule(v)}>Schedule</RButton>
+          </div>
+        </Dialog>
+      </Modal>
+    </ModalOverlay>
+  );
+}
+function SchedulePicker({ anchorRef, value, onCancel, onApply }) {
+  const [v, setV] = useState(value);
+  const [view, setView] = useState(value ? { y: value.y, m: value.m } : { y: TODAY.y, m: TODAY.m });
+  const [focused, setFocused] = useState(true);
+  const time = v?.time ?? 0;
+  const set = (patch) => setV((cur) => ({ ...(cur || { ...TODAY, time: 0, tz: TZS[0] }), ...patch }));
+  return (
+    <Popover triggerRef={anchorRef} isOpen onOpenChange={(o) => !o && onCancel()} placement="bottom" offset={4} shouldFlip={false} className="date-picker date-picker--380">
+      <Dialog aria-label="Date and time" className="date-picker-dialog">
+        <div className="dp-row dp-row--pair">
+          <DateSegments value={v} onChange={(n) => { setV(n); setView({ y: n.y, m: n.m }); }} focused={focused} setFocused={setFocused} />
+          <Select aria-label="Time" selectedKey={time} onSelectionChange={(k) => set({ time: k })} className="dp-select dp-select--half">
+            <RButton className="field-float field-float--half"><span className="field-float-label">Time</span><SelectValue className="field-float-value">{() => t12(time)}</SelectValue></RButton>
+            <Popover placement="bottom start" offset={4} className="menus menus--time"><ListBox className="menus-list">{TIMES.map((m) => <ListBoxItem key={m} id={m} textValue={t12(m)} className={({ isFocused, isSelected }) => cx('menu-item', 'menu-item--text', isFocused && 'is-focused', isSelected && 'is-selected')}>{t12(m)}</ListBoxItem>)}</ListBox></Popover>
+          </Select>
+        </div>
+        <CalendarGrid value={v} view={view} setView={setView} onPick={(d) => set(d)} />
+        <div className="dp-foot">
+          <RButton className="btn btn--40 btn--ghost-tertiary" onPress={onCancel}>Cancel</RButton>
+          <RButton className="btn btn--40 btn--primary" isDisabled={!v} onPress={() => onApply({ ...v, time, tz: v.tz || TZS[0] })}>Apply</RButton>
+        </div>
+      </Dialog>
+    </Popover>
   );
 }
 const menuCls = ({ isFocused, isDisabled }) => cx('menu-item', isFocused && 'is-focused', isDisabled && 'is-disabled');
@@ -667,21 +812,50 @@ function ScenarioPanel({ onClose, current }) {
 
 // ---------- app ----------
 export const SCREENS = PRESETS;
-export function App({ initial, onNavigate }) {
-  const id = PRESETS[initial] ? initial : 'editor';
+export function App({ initial, onNavigate, path }) {
+  const id = PRESETS[initial] ? initial : path === '/cms/new' ? 'new' : 'list';
   const preset = PRESETS[id];
-  const [post, setPost] = useState(preset.post);
+  const [post, setPost] = useState(preset.post || NEW_POST);
   const [screen, setScreen] = useState(preset.screen || 'editor');
+  const [rows, setRows] = useState(SEED_ROWS);
   const [toasts, setToasts] = useState([]);
   const [panel, setPanel] = useState(false);
+  const [editorKey, setEditorKey] = useState(0);
   const toast = (msg) => { const k = Date.now(); setToasts([{ k, msg }]); setTimeout(() => setToasts((t) => t.map((x) => (x.k === k ? { ...x, out: true } : x))), 2600); setTimeout(() => setToasts((t) => t.filter((x) => x.k !== k)), 2800); };
   useEffect(() => {
     const k = (e) => { const typing = /INPUT|TEXTAREA/.test(document.activeElement?.tagName); if (e.key === '?' && !typing) { e.preventDefault(); setPanel((p) => !p); } };
     addEventListener('keydown', k); return () => removeEventListener('keydown', k);
   }, []);
+  const go = (to, url) => { if (url) history.pushState(null, '', url); setScreen(to); scrollTo(0, 0); };
+  // the post being edited shows up in the list as soon as it has a title
+  const toRow = (p) => {
+    const a = AUTHORS.find((x) => x.id === p.author);
+    const isPub = p.status === 'published';
+    const status = !isPub ? 'Draft' : p.dirty ? 'Unpublished changes' : isFuture(p.date) ? 'Scheduled' : 'Published';
+    return { id: p.rowId, isNew: true, status, title: p.title, author: a?.name, photo: a?.photo, type: 'Update', funds: p.funds, date: p.date ? `${MON[p.date.m - 1]} ${p.date.d}, ${p.date.y}` : null, post: p };
+  };
+  const backToList = () => {
+    if (post.title || post.blocks?.some((b) => b.text || b.src)) {
+      const row = toRow({ ...post, rowId: post.rowId || `p-${Date.now()}` });
+      setRows((rs) => [row, ...rs.filter((r) => r.id !== row.id)]);
+    }
+    go('home', '/cms');
+  };
+  const newPost = () => { setPost({ ...NEW_POST, rowId: `p-${Date.now()}`, blocks: [{ id: 'b0', type: 'p', text: '' }] }); setEditorKey((k) => k + 1); go('editor', '/cms/new'); };
+  const openRow = (r) => {
+    const a = AUTHORS.find((x) => x.name === r.author);
+    setPost(r.post || { ...FILLED, title: r.title, author: a?.id || 'ee', status: r.status === 'Draft' ? 'draft' : 'published', rowId: r.id, slug: slugify(r.title) });
+    setEditorKey((k) => k + 1); go('editor');
+  };
+  useEffect(() => {
+    const f = () => { const pth = location.pathname.replace(/\/+$/, ''); if (pth.endsWith('/cms')) setScreen('home'); };
+    addEventListener('popstate', f); return () => removeEventListener('popstate', f);
+  }, []);
+  const nav = <Nav onNavigate={onNavigate} onCms={() => go('home', '/cms')} />;
   return (
     <>
-      {screen === 'editor' && <Editor post={post} setPost={setPost} preset={preset} toast={toast} go={setScreen} onNavigate={onNavigate} />}
+      {screen === 'home' && <div className="page-in"><Home rows={rows} onNew={newPost} onOpen={openRow} nav={nav} /></div>}
+      {screen === 'editor' && <Editor key={editorKey} post={post} setPost={setPost} preset={editorKey ? {} : preset} toast={toast} go={setScreen} onNavigate={onNavigate} onBack={backToList} />}
       {screen === 'gate' && <Gate post={post} setPost={setPost} go={setScreen} preset={preset} />}
       {screen === 'unlocked' && <Unlocked post={post} />}
       {screen === 'inactive' && <Inactive />}

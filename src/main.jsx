@@ -12,7 +12,7 @@ import { App as CmsApp } from './App.jsx';
 import CopilotPage from './copilot/CopilotPage.jsx';
 
 // One Startupmap prototype, two features: / → Copilot, /cms → CMS (?screen=<id> opens a CMS scenario, press ? for the list)
-const routeOf = () => (location.pathname.replace(/\/+$/, '').endsWith('/cms') ? 'cms' : 'copilot');
+const routeOf = () => (/\/cms(\/|$)/.test(location.pathname) ? 'cms' : 'copilot');
 const TITLES = { copilot: 'Startupmap · Copilot', cms: 'Startupmap · CMS' };
 
 function Root() {
@@ -22,7 +22,7 @@ function Root() {
   const navigate = (to) => { history.pushState(null, '', to === 'cms' ? '/cms' : '/'); setRoute(to); scrollTo(0, 0); };
   const params = new URLSearchParams(location.search);
   return route === 'cms'
-    ? <div className="page-in" key="cms"><CmsApp initial={params.get('screen')} onNavigate={navigate} /></div>
+    ? <div className="page-in" key="cms"><CmsApp initial={params.get('screen')} path={location.pathname.replace(/\/+$/, '')} onNavigate={navigate} /></div>
     : <div className="page-in" key="copilot"><CopilotPage onNavigate={navigate} /></div>;
 }
 createRoot(document.getElementById('root')).render(<Root />);

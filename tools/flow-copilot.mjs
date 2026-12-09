@@ -40,7 +40,7 @@ r.collapsed = await p.locator('.side.collapsed').count() === 1;
 await p.locator('#sidebar-btn').click(); await p.waitForTimeout(400);
 // go to CMS and back
 await p.getByRole('button',{name:'CMS'}).click(); await p.waitForTimeout(500);
-r.cmsUrl = new URL(p.url()).pathname; r.cmsVisible = await p.locator('.article-title').isVisible();
+r.cmsUrl = new URL(p.url()).pathname; r.cmsVisible = await p.locator('.home-title').isVisible();
 await p.locator('.nav-item--copilot').click(); await p.waitForTimeout(500);
 r.backUrl = new URL(p.url()).pathname; r.copilotVisible = await p.locator('.cp .composer').isVisible();
 await p.goBack(); await p.waitForTimeout(400); r.historyBack = new URL(p.url()).pathname;
