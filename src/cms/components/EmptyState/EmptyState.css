@@ -1,0 +1,6 @@
+.empty { display: flex; flex-direction: column; align-items: center; text-align: center; color: var(--text-placeholder); }
+.empty--mobile { gap: 6px; padding: 23px 0; }
+.empty--desktop { gap: 8px; padding: 34px 0; width: 400px; max-width: 100%; }
+.empty-h { font-size: 18px; line-height: 26px; letter-spacing: 0; }
+.empty--desktop .empty-h { font-size: 24px; line-height: 34px; }
+.empty-s { font-size: 14px; line-height: 26px; letter-spacing: -0.15px; }

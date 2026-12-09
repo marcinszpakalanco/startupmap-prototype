@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 // CMS: Inter 3.19, the version its Figma file uses
 import '@fontsource/inter/latin-400.css';
@@ -6,10 +6,13 @@ import '@fontsource/inter/latin-500.css';
 import '@fontsource/inter/latin-600.css';
 // Copilot: Inter 4 with optical sizes, as in the approved Copilot prototype
 import '@fontsource-variable/inter/opsz.css';
-import './styles/cms.css';
-import './styles/copilot.css';
-import { App as CmsApp } from './App.jsx';
-import CopilotPage from './copilot/CopilotPage.jsx';
+// styles in cascade order: tokens → reset → CMS → Copilot (scoped under .cp)
+import './styles/tokens.css';
+import './styles/base.css';
+import './cms/cms.css';
+import './copilot/copilot.css';
+import { CmsApp } from './cms/CmsApp.jsx';
+import { CopilotPage } from './copilot/CopilotPage.jsx';
 
 // One Startupmap prototype, two features: / → Copilot, /cms → CMS (?screen=<id> opens a CMS scenario, press ? for the list)
 const routeOf = () => (/\/cms(\/|$)/.test(location.pathname) ? 'cms' : 'copilot');

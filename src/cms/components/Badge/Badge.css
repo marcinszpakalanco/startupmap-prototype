@@ -1,0 +1,15 @@
+/* Badge tones = Serenity 1 accent pairs (surface + text). --faded: the Auto URL badge on a locked URL. */
+.badge {
+  display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 4px 6px; border-radius: 4px; flex: none; white-space: nowrap;
+  font-size: 12px; line-height: 16px; letter-spacing: -0.4px; font-weight: 400;
+}
+.badge--gray { background: var(--opacity-06); color: var(--text-quaternary); }
+.badge--graydark { background: var(--opacity-08); color: var(--text-secondary); }
+.badge--turquoise { background: var(--accent-turquoise-10); color: var(--accent-turquoise-80); }
+.badge--blue { background: var(--accent-ocean-10); color: var(--accent-ocean-80); }
+.badge--green { background: var(--surface-positive-medium); color: var(--accent-cucumber-80); }
+.badge--yellow { background: var(--color-sun-10); color: var(--accent-sun-80); }
+.badge-remove { display: inline-grid; place-items: center; width: 8px; height: 8px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; border-radius: 2px; }
+.badge-remove[data-hovered] { opacity: 0.6; }
+.badge--faded { background: var(--opacity-04); color: var(--text-disabled); transition: background-color 160ms var(--ease), color 160ms var(--ease); }
+.badge--gray { transition: background-color 160ms var(--ease), color 160ms var(--ease); }

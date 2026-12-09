@@ -1,0 +1,11 @@
+/* in the combined prototype the Copilot fills the window (was html, body { height: 100% }) */
+.cp { height: 100vh; height: 100dvh; }
+/* keep CMS rules with the same class names out of the Copilot markup */
+.cp .toolbar { position: static; z-index: auto; }
+.cp .avatar { position: static; overflow: visible; background: none; }
+.cp .avatar::after { content: none; }
+.cp .badge { height: auto; gap: 0; align-items: initial; white-space: normal; flex: initial; }
+.cp .nav-item { transition: none; text-decoration: none; }
+.cp .dialog { max-width: none; outline: none; }
+.cp a { color: inherit; }
+.cp img { display: inline; }

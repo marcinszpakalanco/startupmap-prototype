@@ -1,0 +1,58 @@
+/* Posts list (Figma "CMS / Home" 2:15709). */
+.home { height: 100vh; }
+.home-bar { height: 56px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 12px 12px 12px 16px; }
+.home-left, .home-right { display: flex; align-items: center; gap: 16px; }
+.home-right { gap: 8px; }
+.home-title { margin: 0; font-size: 20px; line-height: 28px; letter-spacing: -0.4px; font-weight: 400; color: var(--text-primary); }
+.segmented { height: 32px; padding: 2px; border-radius: 999px; background: var(--opacity-04); display: flex; }
+.segmented-tab { height: 28px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; font: inherit; font-size: 13px; line-height: 16px; letter-spacing: -0.4px; color: var(--text-tertiary); cursor: pointer; transition: background 160ms var(--ease), color 160ms var(--ease), box-shadow 160ms var(--ease); }
+.segmented-tab:hover { color: var(--text-primary); }
+.segmented-tab.is-active { background: var(--surface-bg-primary); color: var(--text-primary); box-shadow: 0 1px 2px var(--border-06); }
+.search-field { width: 264px; height: 36px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--border-16); display: flex; align-items: center; padding: 0 2px 0 14px; transition: box-shadow 120ms var(--ease); }
+.search-field:focus-within { box-shadow: inset 0 0 0 2px var(--text-primary); }
+.search-field input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font: inherit; font-size: 14px; line-height: 18px; letter-spacing: -0.45px; color: var(--text-primary); }
+.search-field input::placeholder { color: var(--text-placeholder); }
+.home-sync { font-size: 12px; line-height: 16px; letter-spacing: -0.35px; color: var(--text-quaternary); margin-right: 8px; animation: swap-in 200ms var(--ease); }
+.is-spinning svg { animation: spin 900ms linear infinite; }
+.home-add { color: var(--text-primary); }
+.list-scroll { flex: 1; min-height: 0; overflow: auto; }
+.list { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 14px; line-height: 18px; letter-spacing: -0.45px; color: var(--text-primary); }
+.list th { position: sticky; top: 0; z-index: 1; height: 36px; background: var(--surface-bg-secondary); text-align: left; font-weight: 400; color: var(--text-secondary); padding: 0 12px; box-shadow: inset 0 -1px 0 var(--border-06); white-space: nowrap; }
+.list td { height: 36px; padding: 0 12px; border-bottom: 1px solid var(--border-06); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.list td.list-pad8 { padding: 0 8px; }
+.list th.list-check, .list td.list-check { padding: 0 12px; }
+.list tbody tr { cursor: pointer; transition: background 120ms var(--ease); }
+.list tbody tr:hover { background: var(--no-token-row-hover); }
+.list tbody tr.is-selected { background: var(--no-token-selected-row); }
+.list tbody tr.row-new { animation: row-flash 1600ms var(--ease); }
+@keyframes row-flash { 0% { background: var(--no-token-new-row); } 100% { background: transparent; } }
+.list-title { display: block; overflow: hidden; text-overflow: ellipsis; }
+.list-badge { display: inline-flex; align-items: center; height: 20px; padding: 0 6px; border-radius: 6px; font-size: 12px; line-height: 16px; letter-spacing: -0.35px; }
+.list-badges { display: inline-flex; gap: 4px; }
+.list-green { background: var(--no-token-badge-green-bg); color: var(--no-token-badge-green-text); }
+.list-violet { background: var(--no-token-badge-violet-bg); color: var(--no-token-badge-violet-text); }
+.list-grey { background: var(--no-token-badge-grey-bg); color: var(--no-token-badge-grey-text); }
+.list-blue { background: var(--no-token-badge-blue-bg); color: var(--no-token-badge-blue-text); }
+.list-yellow { background: var(--no-token-badge-yellow-bg); color: var(--no-token-badge-yellow-text); }
+.list-person { display: inline-flex; align-items: center; gap: 8px; }
+.list-person img, .list-person-empty { width: 16px; height: 16px; border-radius: 999px; object-fit: cover; background: var(--opacity-06); flex: none; }
+.check { display: inline-flex; cursor: pointer; outline: none; }
+.check-box { width: 16px; height: 16px; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--opacity-10); background: var(--surface-bg-primary); position: relative; transition: background 120ms var(--ease); }
+.check[data-hovered] .check-box { box-shadow: inset 0 0 0 1px var(--no-token-border-hover); }
+.check[data-selected] .check-box { background: var(--border-interactive); box-shadow: none; }
+.check[data-selected] .check-box::after { content: ''; position: absolute; left: 5px; top: 2px; width: 4px; height: 8px; border: solid var(--icon-inverted); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.check[data-focus-visible] .check-box { outline: 2px solid var(--text-interactive); outline-offset: 2px; }
+.list-empty { padding: 80px 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.pager { height: 52px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; box-shadow: inset 0 1px 0 var(--border-06); font-size: 14px; line-height: 18px; letter-spacing: -0.45px; }
+.pager-left, .pager-right { display: flex; align-items: center; gap: 8px; }
+.pager-muted, .pager-ph { color: var(--text-tertiary); }
+.pager-input { width: 36px; height: 32px; border: 0; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--border-16); text-align: center; font: inherit; color: var(--text-primary); outline: none; }
+.pager-count { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--border-16); color: var(--text-primary); }
+.list td.list-pad12:nth-child(2) { overflow: visible; text-overflow: clip; }
+.list-badge { padding: 0 4px; }
+.list th + th, .list td + td { box-shadow: inset 1px 0 0 var(--border-06); }
+.list th + th { box-shadow: inset 1px 0 0 var(--border-06), inset 0 -1px 0 var(--border-06); }
+.pager-count svg { color: var(--icon-secondary); }
+@media (max-width: 1100px) { .home-sync { display: none; } .search-field { width: 200px; } }
+@media (max-width: 860px) { .segmented { display: none; } }
+@media (max-width: 1500px) { .list col:nth-child(3) { width: auto !important; } }

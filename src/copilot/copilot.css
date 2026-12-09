@@ -1,0 +1,16 @@
+/* Copilot styles, loaded in this order. Every rule is scoped under .cp so it never touches the CMS.
+   Colours: Serenity 1 tokens (src/styles/tokens.css). Motion: Serenity 2.0 patterns (styles/motion.css). */
+@import './styles/variables.css';
+@import './styles/motion.css';
+@import './styles/base.css';
+@import './components/Sidebar/Sidebar.css';
+@import './components/RowMenu/RowMenu.css';
+@import './components/CopilotToolbar/CopilotToolbar.css';
+@import './components/Conversation/Conversation.css';
+@import './components/AtlasChat/AtlasChat.css';
+@import './components/Composer/Composer.css';
+@import './components/AllChats/AllChats.css';
+@import './components/Toast/Toast.css';
+@import './styles/text-styles.css';
+@import './styles/responsive.css';
+@import './styles/isolation.css';

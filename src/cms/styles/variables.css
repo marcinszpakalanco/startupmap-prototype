@@ -1,0 +1,6 @@
+/* CMS font and easing. Colours: src/styles/tokens.css (Serenity 1). */
+:root {
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ease: cubic-bezier(0.2, 0, 0, 1);       /* Serenity 2.0 motion easing "default" */
+  --ease-out: cubic-bezier(0.3, 0, 0.2, 1);
+}

@@ -1,0 +1,62 @@
+// Every state of the Figma screens, reachable by URL: /cms?screen=<id>. Press ? in the prototype for the list.
+// A preset sets the post and, optionally, which screen, editor, dialog or menu is open.
+import { CAPTION, FUNDS, IMAGES, LINK, TITLE, VIEWERS } from './demo.js';
+import { D } from './dates.js';
+import { slugify } from './slug.js';
+import { bodyBlocks, EMPTY_POST, FILLED, PUBLISHED, NEW_POST, WRITTEN } from './posts.js';
+
+export const PRESETS = {
+  list: { screen: 'home' },
+  new: { post: NEW_POST },
+  'new-written': { post: WRITTEN },
+  'new-slash': { post: { ...WRITTEN, blocks: bodyBlocks([{ id: 'b1', type: 'p', text: '/' }]) } },
+  'new-section': { post: { ...WRITTEN, blocks: bodyBlocks([{ id: 'b1', type: 'section', text: '' }]) } },
+  'image-upload': { post: { ...WRITTEN, blocks: bodyBlocks([{ id: 'b1', type: 'image', text: '' }]) } },
+  'image-added': { post: { ...WRITTEN, blocks: bodyBlocks([{ id: 'b1', type: 'image', text: CAPTION, src: IMAGES.machine }]) } },
+  'image-edit': { post: { ...WRITTEN, blocks: bodyBlocks([{ id: 'b1', type: 'image', text: CAPTION, src: IMAGES.machine }]) }, editImage: 'b1' },
+  'image-edited': { post: { ...WRITTEN, blocks: bodyBlocks([{ id: 'b1', type: 'image', text: CAPTION, src: IMAGES.robot }]) } },
+  'schedule-post': { post: { ...WRITTEN, author: 'ee', blocks: bodyBlocks([{ id: 'b1', type: 'image', text: CAPTION, src: IMAGES.robot }]) }, dialog: 'schedule' },
+  editor: { post: EMPTY_POST },
+  'author-open': { post: EMPTY_POST, editing: 'author' },
+  'author-change': { post: { ...EMPTY_POST, author: 'ee' }, editing: 'author' },
+  'date-open': { post: EMPTY_POST, editing: 'date' },
+  'date-scheduled': { post: { ...EMPTY_POST, date: D(2026, 12, 15) } },
+  'date-backdated': { post: { ...EMPTY_POST, date: D(2026, 3, 3) } },
+  'date-republish': { post: { ...PUBLISHED, date: D(2026, 12, 10), dirty: true } },
+  'funds-open': { post: EMPTY_POST, editing: 'funds' },
+  'funds-empty-lps': { post: { ...EMPTY_POST, fundsTouched: true } },
+  'funds-many': { post: { ...EMPTY_POST, funds: FUNDS } },
+  'url-auto': { post: { ...EMPTY_POST } },
+  'url-open': { post: EMPTY_POST, editing: 'url' },
+  'url-taken': { post: EMPTY_POST, editing: 'url', urlDraft: 'medvision-update', urlSubmit: true },
+  'url-locked': { post: { ...EMPTY_POST, slug: 'ai-diagnostics-medvision', slugAuto: false, locked: true } },
+  'url-auto-locked': { post: { ...EMPTY_POST, locked: true, slug: slugify(TITLE) } },
+  'tags-open': { post: EMPTY_POST, editing: 'tags' },
+  'filled-draft': { post: FILLED },
+  scheduled: { post: { ...FILLED, date: D(2026, 12, 15), status: 'published' } },
+  published: { post: PUBLISHED },
+  'published-changes': { post: { ...PUBLISHED, dirty: true } },
+  'menu-draft': { post: FILLED, menu: true },
+  'menu-published': { post: PUBLISHED, menu: true },
+  'publish-blocked': { post: EMPTY_POST, dialog: 'blocked' },
+  'share-off': { post: PUBLISHED, dialog: 'share' },
+  'share-on': { post: { ...PUBLISHED, share: { on: true, link: LINK, viewers: [] } }, dialog: 'share' },
+  'share-viewers': { post: { ...PUBLISHED, share: { on: true, link: LINK, viewers: VIEWERS } }, dialog: 'share' },
+  'share-off-confirm': { post: { ...PUBLISHED, share: { on: true, link: LINK, viewers: VIEWERS } }, dialog: 'share-off' },
+  gate: { post: { ...PUBLISHED, share: { on: true, link: LINK, viewers: [] } }, screen: 'gate' },
+  'gate-error': { post: { ...PUBLISHED, share: { on: true, link: LINK, viewers: [] } }, screen: 'gate', gateEmail: 'anna@northwind.co' },
+  unlocked: { post: { ...PUBLISHED, share: { on: true, link: LINK, viewers: [] } }, screen: 'unlocked' },
+  inactive: { post: PUBLISHED, screen: 'inactive' },
+};
+export const SCENARIOS = [
+  { group: 'New post', items: [['list', 'Posts list'], ['new', 'New post (empty)'], ['new-written', 'Title and text typed'], ['new-slash', '“/” block menu'], ['new-section', 'Section block'], ['image-upload', 'Image — upload'], ['image-added', 'Image added'], ['image-edit', 'Edit image with AI'], ['image-edited', 'Image edited'], ['schedule-post', 'Schedule post']] },
+  { group: 'Editor', items: [['editor', 'All properties empty'], ['filled-draft', 'All properties filled']] },
+  { group: 'Author', items: [['author-open', 'List opens'], ['author-change', 'Change or remove']] },
+  { group: 'Date', items: [['date-open', 'Picker opens'], ['date-scheduled', 'Future date → Scheduled'], ['date-backdated', 'Past date (backdated)'], ['date-republish', 'Published, date changed']] },
+  { group: 'Funds', items: [['funds-open', 'List opens'], ['funds-empty-lps', 'No fund = every LP'], ['funds-many', 'Many funds']] },
+  { group: 'URL', items: [['url-open', 'Edit the URL'], ['url-taken', 'Already used → suggestions'], ['url-locked', 'Locked'], ['url-auto-locked', 'Auto URL locked']] },
+  { group: 'Tags', items: [['tags-open', 'List opens']] },
+  { group: 'Top bar & actions', items: [['menu-draft', 'Post actions (draft)'], ['publish-blocked', 'Publish blocked'], ['scheduled', 'Scheduled'], ['published', 'Published'], ['published-changes', 'Unpublished changes']] },
+  { group: 'Share with a prospect', items: [['menu-published', '⋮ → Share'], ['share-off', 'Sharing off'], ['share-on', 'Sharing on'], ['share-viewers', 'Viewer list'], ['share-off-confirm', 'Turn sharing off']] },
+  { group: 'Prospect', items: [['gate', 'Email gate'], ['gate-error', 'Invalid email'], ['unlocked', 'Post unlocked'], ['inactive', 'Link turned off']] },
+];

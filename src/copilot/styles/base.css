@@ -1,0 +1,18 @@
+/* ---- Base ---- */
+.cp, .cp { height: 100%; }
+.cp { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 14px; line-height: 18px; letter-spacing: -0.45px; font-optical-sizing: auto; -webkit-font-smoothing: antialiased; }
+.cp, .cp * { box-sizing: border-box; }
+.cp button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+/* Buttons and fields take the Figma text style of their context (browsers reset letter-spacing on them) */
+.cp button, .cp input, .cp textarea { letter-spacing: inherit; }
+.cp :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.cp svg { display: block; flex: none; }
+.cp .ib { display: grid; place-items: center; flex: none; border-radius: 8px; }
+.cp .ib:hover { background: var(--hover); }
+.cp .ib32 { width: 32px; height: 32px; }
+.cp .ib24 { width: 24px; height: 24px; border-radius: 6px; }
+.cp .ib28 { width: 28px; height: 28px; border-radius: 6px; }
+.cp .ib40 { width: 40px; height: 40px; border-radius: 999px; }
+.cp .ib16 { width: 16px; height: 16px; border-radius: 4px; }
+
+.cp .app { display: flex; height: 100%; }

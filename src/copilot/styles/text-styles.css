@@ -1,0 +1,13 @@
+/* ---- Figma text styles ---- */
+/* UI Text/UI 14 Medium: 14/18, -0.40px */
+.cp .nav-item.copilot, .cp .nav-sub.current, .cp .li.selected, .cp .li.current { letter-spacing: -0.40px; }
+/* UI Text/UI 12 Regular: 12/16, -0.40px */
+.cp .view-all, .cp .badge, .cp .dl { letter-spacing: -0.40px; }
+/* Paragraph/P 16 Regular and Medium: 16/28, -0.15px */
+.cp .bubble, .cp .bubble a, .cp .prose, .cp .intro { font-size: 16px; line-height: 28px; letter-spacing: -0.15px; }
+/* Heading/H 24 Regular: 24/34, 0 */
+.cp .title h1, .cp .dlg-head h2 { letter-spacing: 0; }
+/* UI Text/UI 16 Regular: 16/20, -2% */
+.cp .composer textarea { font-family: var(--font); font-size: 16px; line-height: 20px; letter-spacing: -0.32px; }
+/* Label/Medium (toast): 16/20, -0.10px */
+.cp .toast .label { letter-spacing: -0.10px; }

@@ -1,24 +1,19 @@
-/* Page base for a Serenity prototype. Every value is a token; lint_styles checks it. */
+/* Global reset and focus ring, shared by the CMS and the Copilot. */
 *, *::before, *::after { box-sizing: border-box; }
-html, body { margin: var(--gap-0, 0); }
+html, body { margin: 0; }
 body {
-  background: var(--color-surface-default);
-  color: var(--color-text-primary);
-  font-family: var(--type-family-body);
+  font-family: var(--font);
+  color: var(--text-primary);
+  background: var(--surface-bg-primary);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
-.srn-screen {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: var(--gap-24);
-}
-.srn-stack {
-  display: flex;
-  flex-direction: column;
-  gap: var(--gap-24);
-  width: 100%;
-  max-width: var(--size-320);
-}
+button { font: inherit; color: inherit; }
+a { color: inherit; }
+img { display: block; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+:focus { outline: none; }
+[data-focus-visible], :focus-visible { outline: 2px solid var(--text-interactive); outline-offset: 2px; }
+
+@media (min-width: 768px) { .nowrap-wide { white-space: nowrap; } .nowrap-wide::after { content: "\A"; white-space: pre; } }

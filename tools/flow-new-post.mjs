@@ -2,7 +2,7 @@ import { chromium } from 'playwright';
 const BASE = process.argv[2] || 'http://localhost:4173';
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1728, height: 1064 } });
 const errs = []; p.on('pageerror', (e) => errs.push(e.message));
-const r = {}; const shot = (n) => p.screenshot({ path: `/home/claude/figspec/pc/cmp/flow-${n}.png` });
+const r = {}; const shot = (n) => p.screenshot({ path: `/tmp/flow-${n}.png` });
 await p.goto(BASE + '/cms'); await p.waitForTimeout(600);
 r.list = await p.locator('.list tbody tr').count() >= 30;
 await p.click('[aria-label="New post"]'); await p.waitForTimeout(400);

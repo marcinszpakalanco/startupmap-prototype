@@ -1,0 +1,7 @@
+/* Composer (copilot-text-input) */
+.cp .composer { flex: none; padding: 0 max(16px, env(safe-area-inset-right, 0px)) 32px max(16px, env(safe-area-inset-left, 0px)); }
+.cp .composer .box { max-width: 880px; margin: 0 auto; height: 144px; border: 1px solid var(--line-composer); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 16px; background: var(--bg); }
+.cp .composer textarea { flex: 1; border: 0; outline: 0; resize: none; font-family: var(--chat-font); font-size: 16px; line-height: 20px; color: var(--fg); background: transparent; }
+.cp .composer textarea::placeholder { color: var(--placeholder); }
+.cp .composer .row { display: flex; align-items: center; gap: 4px; }
+.cp .send { width: 40px; height: 40px; border-radius: 999px; background: var(--accent); display: grid; place-items: center; box-shadow: 0 1px 2px var(--border-08); }

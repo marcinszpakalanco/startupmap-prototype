@@ -1,0 +1,30 @@
+/* Copilot — carried over unchanged from the approved Copilot prototype (Figma "Startupmap Dashboard", section "Alan's request").
+   Every rule is scoped under .cp so it never touches the CMS screens. */
+
+/* Layout: Serenity 1.0 Copilot screens from Figma ("Alan's request", frames 01, 31, 32, 33). Light mode only.
+   Values are read from Figma; motion uses Serenity 2.0 Motion tokens and pattern classes. */
+.cp {
+  color-scheme: light;
+  --bg: var(--surface-bg-primary);
+  --side: var(--surface-bg-secondary);
+  --logo-bg: var(--no-token-logo-tile);
+  --fg: var(--text-primary);
+  --fg-2: var(--text-secondary);
+  --fg-3: var(--text-tertiary);
+  --fg-meta: var(--text-quaternary);
+  --placeholder: var(--text-placeholder);
+  --link: var(--text-interactive);
+  --accent: var(--border-interactive);
+  --hover: var(--opacity-04);
+  --bubble: var(--opacity-06);
+  --line: var(--border-06);
+  --line-toolbar: var(--border-04);
+  --line-dialog: var(--border-08);
+  --line-search: var(--border-16);
+  --line-composer: var(--no-token-composer-border);
+  --scrim: var(--opacity-bg-overlay);
+  --font: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --chat-font: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.cp { --color-icon-primary: var(--icon-primary); --color-icon-secondary: var(--icon-secondary); --color-icon-quaternary: var(--icon-quaternary); }

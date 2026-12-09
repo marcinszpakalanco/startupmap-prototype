@@ -1,0 +1,15 @@
+.toolbar {
+  position: sticky; top: 0; z-index: 5; height: 56px; display: flex; align-items: center; gap: 8px; padding: 12px 16px 12px 12px; background: var(--surface-bg-primary);
+}
+.toolbar-back { color: var(--icon-tertiary); }
+.toolbar-title { flex: 1; min-width: 0; max-width: 483px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 20px; line-height: 28px; letter-spacing: 0; color: var(--text-primary); }
+.toolbar-right { margin-left: auto; display: flex; align-items: center; }
+.toolbar-status { margin-right: 12px; }
+.toolbar-saved { margin-right: 16px; min-width: 100px; font-size: 12px; line-height: 16px; letter-spacing: -0.4px; color: var(--text-quaternary); text-align: center; white-space: nowrap; animation: fade-in 200ms var(--ease); }
+.toolbar-right .btn { margin-right: 8px; }
+.toolbar-more { color: var(--button-content-ghost-primary); }
+.toolbar-more[aria-expanded='true'] { background: transparent; transform: none; }
+@media (max-width: 767px) {
+  .toolbar-saved { display: none; }
+  .toolbar-title { font-size: 16px; line-height: 22px; }
+}

@@ -1,0 +1,34 @@
+/* Buttons (Figma "button"): .btn + size (--32 / --40 / --48) + kind (--primary, --critical, --ghost, --ghost-tertiary).
+   Icon buttons: .btn-icon + size (--24 / --32 / --40 / --48), --round for a circle. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; border: 0; cursor: pointer; white-space: nowrap;
+  border-radius: 9999px; font-weight: 400; transition: background-color 120ms var(--ease), transform 80ms var(--ease), opacity 120ms;
+}
+.btn--32 { height: 32px; padding: 7px 12px; font-size: 13px; line-height: 16px; letter-spacing: -0.4px; }
+.btn--40 { height: 40px; padding: 0 12px; font-size: 14px; line-height: 18px; letter-spacing: -0.45px; }
+.btn--48 { height: 48px; padding: 0 14px; font-size: 16px; line-height: 20px; letter-spacing: -0.5px; }
+.btn--block { width: 100%; }
+.btn--primary { background: var(--button-surface-primary); color: var(--button-content-primary); }
+.btn--primary[data-hovered] { background: var(--no-token-primary-hover); }
+.btn--primary[data-pressed] { background: var(--no-token-primary-pressed); transform: scale(0.98); }
+.btn--primary[data-disabled] { opacity: 0.4; cursor: default; }
+.btn--critical { background: var(--text-critical); color: var(--text-inverted); }
+.btn--critical[data-hovered] { background: var(--no-token-critical-hover); }
+.btn--critical[data-pressed] { transform: scale(0.98); }
+.btn--ghost { background: transparent; color: var(--text-secondary); }
+.btn--ghost[data-hovered] { background: var(--opacity-04); color: var(--text-primary); }
+
+.btn-icon {
+  display: inline-grid; place-items: center; border: 0; background: transparent; cursor: pointer; padding: 0; flex: none;
+  border-radius: 8px; color: var(--icon-tertiary); transition: background-color 120ms var(--ease), color 120ms var(--ease), transform 80ms var(--ease);
+}
+.btn-icon--32 { width: 32px; height: 32px; }
+.btn-icon--40 { width: 40px; height: 40px; }
+.btn-icon--round { border-radius: 999px; }
+.btn-icon[data-hovered] { background: var(--opacity-04); }
+.btn-icon[data-pressed] { background: var(--opacity-08); transform: scale(0.96); }
+.btn--ghost-tertiary { background: transparent; color: var(--text-tertiary); }
+.btn--ghost-tertiary[data-hovered] { background: var(--opacity-04); color: var(--text-primary); }
+.btn--pad16 { padding: 11px 16px; }
+.btn-icon--48 { width: 48px; height: 48px; border-radius: 999px; }
+.btn-icon--24 { width: 24px; height: 24px; }

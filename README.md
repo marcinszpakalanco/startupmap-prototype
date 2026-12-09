@@ -1,38 +1,63 @@
-# Startupmap — clickable prototype
+# Startupmap prototype
 
-One prototype, two features, built from the Figma files:
+Clickable prototype of two Startupmap features, built 1:1 from Figma:
 
-- **Copilot** (`/`) — chat with the sidebar of recent chats and the **All chats** dialog (Figma "Startupmap Dashboard", section "Alan's request").
-- **CMS** (`/cms`) — post editor: Author, Date, Funds, URL, Tags, publishing, sharing with a prospect and the prospect's email gate (Figma "Startupmap – CMS", section 603:7456).
+- **Copilot** — `/` (Figma "Startupmap Dashboard", section "Alan's request")
+- **CMS** — `/cms` (Figma "Startupmap – CMS": posts list, post editor, new post flow, share with a prospect)
 
-The sidebar switches between them. A prototype for trying the flows, not production code.
+Live: https://startupmap-prototype.vercel.app
+
+## Run
 
 ```
 npm install
-npm run dev        # http://localhost:5173  (Copilot)  ·  http://localhost:5173/cms  (CMS)
+npm run dev        # http://localhost:5173
+npm run build      # → dist/
 ```
 
-CMS scenarios: press `?`, or open one directly, e.g. `/cms?screen=share-viewers`. Copilot: `/#all-chats` opens the dialog.
+## Where things are
 
-## Code map
+```
+src/
+  main.jsx                 router: / → Copilot, /cms → CMS; loads the styles in cascade order
+  styles/tokens.css        Serenity 1 tokens (colours, radius) — the only place with colour values
+  styles/base.css          reset + focus ring
+  shared/                  Icon (CMS icons), cx (class names)
+  assets/icons/            one .svg per icon, exported 1:1 from Figma (copilot/ = Copilot icons)
+  assets/images/           images used in code
+  cms/                     CMS — see src/cms/README.md
+  copilot/                 Copilot — see src/copilot/README.md
+public/                    avatars and post images served as files
+tools/                     screenshot and flow tests (Playwright)
+```
 
-| | |
-|---|---|
-| `src/main.jsx` | routing: `/` Copilot, `/cms` CMS |
-| `src/copilot/CopilotPage.jsx` | Copilot screen, All chats dialog, sidebar row menu, toast |
-| `src/copilot/data.js` | Copilot sample chats and its icons (exported from Figma) |
-| `src/App.jsx` | CMS editor, property pickers, dialogs, prospect pages, scenarios |
-| `src/icons.jsx` | CMS icons (exported from Figma) |
-| `src/styles/cms.css` | CMS styles — Figma values, named after the Serenity 1 variables |
-| `src/styles/copilot.css` | Copilot styles, scoped under `.cp` |
+Every component and page has its own folder with the `.jsx`, its `.css` and a `README.md` that describes
+its behaviour: states, keyboard, errors, motion and the Figma frame it comes from. Pages with a longer flow
+(post editor, posts list, prospect screens, All chats) describe the whole flow step by step.
 
-Built with React and React Aria Components (CMS pickers, menus, dialogs).
+## Conventions
 
-## New post flow (Figma "Post creation")
+- **Tokens.** The product is still on Serenity 1 (Serenity 2.0 comes with the next redesign). Every colour in
+  the CSS is a Serenity 1 variable, named after its Figma name: `Text/Primary` → `--text-primary`,
+  `Surface/BG-Secondary` → `--surface-bg-secondary`. Values Figma uses without a variable are collected at the
+  bottom of `tokens.css` as `--no-token-…`, with what they are for, so they are easy to replace later.
+- **Motion.** Copilot uses the Serenity 2.0 motion patterns by name (`motion-enter-dialog`, `motion-exit-item`, …,
+  in `src/copilot/styles/motion.css`). CMS animations are short keyframes in `src/cms/styles/motion.css`;
+  each README names the closest Serenity 2.0 pattern (Enter/Pop, Enter/Dialog, Exit/Toast…).
+- **Icons** are exported 1:1 from Figma at their original size. CMS icons use `currentColor`
+  (`<Icon name="calendar" />`); Copilot icons keep their Figma colours (`<Ic k="copy" />`).
+- **Behaviour** comes from React Aria Components (keyboard, focus, screen readers). Class names follow the Figma
+  component names (`menus`, `dropdown-tags`, `date-picker`, `snackbar`…).
+- **CSS order** is explicit: `src/cms/cms.css` and `src/copilot/copilot.css` import the component files in the
+  order the cascade needs. Copilot rules are scoped under `.cp`.
+- **Demo data.** CMS "now" is fixed at Dec 8, 2026, 1:30 PM (the Figma screens). Copilot chats come from a seeded
+  generator (`src/copilot/data/chats.js`): long, varied conversations, the same on every load.
 
-- `/cms` — posts list (CMS home). `+` opens a new post at `/cms/new`.
-- New post: Title, the properties section, "Start writing here...". Enter makes a new paragraph; `/` on an empty line opens the block menu (Section, Image; the other blocks show a toast).
-- Image block: upload (click or drop) → image + caption → hover actions (replace, full screen, crop, download, edit with AI, delete) → "Edit image" panel → generating blur → edited image.
-- ⋮ → Schedule… opens the "Schedule post" dialog with the date picker.
-- Back arrow returns to the list, where the post shows up at the top.
-- Code: `src/cms/Home.jsx` (list), `src/cms/Blocks.jsx` (body blocks), `ScheduleDialog` and `EditImagePanel` in `src/App.jsx`. Test: `node tools/flow-new-post.mjs`.
+## States and tests
+
+- Every CMS state from Figma opens directly: `/cms?screen=<id>` (list in `src/cms/data/presets.js`; press `?` in
+  the prototype). `/cms/new` opens a new post.
+- `node tools/flow.mjs`, `tools/flow-new-post.mjs`, `tools/flow-copilot.mjs` click through the main flows
+  (`npm run build && npm run preview` first).
+- `node tools/parity.mjs <dir>` screenshots every state; `python3 tools/pdiff.py <dirA> <dirB>` compares two runs
+  pixel by pixel.

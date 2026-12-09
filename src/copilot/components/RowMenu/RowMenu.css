@@ -1,0 +1,5 @@
+/* dropdown (Serenity 1.0 product component): white, radius 10, shadow 0 0 40 12%, padding 4; items 40 high */
+.cp .menu-pop { position: fixed; z-index: 35; width: 200px; background: var(--surface-bg-primary); border-radius: 10px; box-shadow: 0 0 40px var(--no-token-dropdown-shadow); padding: 4px; display: flex; flex-direction: column; transform-origin: top left; }
+.cp .menu-pop button { height: 40px; display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 8px; color: var(--text-secondary); letter-spacing: -0.252px; text-align: left; }
+.cp .menu-pop button:hover, .cp .menu-pop button:focus-visible { background: var(--hover); outline: none; }
+.cp .menu-pop button.danger { color: var(--text-critical); }

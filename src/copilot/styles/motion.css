@@ -1,0 +1,52 @@
+/* ---- Serenity 2.0 Motion tokens ---- */
+.cp {
+  --motion-duration-feedback: 100ms; --motion-duration-enter-s: 150ms; --motion-duration-enter-m: 250ms;
+  --motion-duration-exit-s: 100ms; --motion-duration-exit-m: 200ms; --motion-duration-stagger: 50ms;
+  --motion-easing-default: cubic-bezier(0.2, 0, 0, 1); --motion-easing-enter: cubic-bezier(0, 0, 0, 1); --motion-easing-exit: cubic-bezier(0.3, 0, 1, 1);
+  --motion-distance-m: 16px; --motion-scale-pop: 0.96; --motion-scale-press: 0.98;
+}
+@media (prefers-reduced-motion: reduce) { .cp { --motion-duration-stagger: 0ms; --motion-distance-m: 0; --motion-scale-pop: 1; --motion-scale-press: 1; } }
+
+/* ---- Serenity 2.0 motion patterns (motion.css) ---- */
+.cp .motion-feedback-hover { transition-property: background-color, color, border-color, fill, stroke; transition-duration: var(--motion-duration-feedback); transition-timing-function: var(--motion-easing-default); }
+.cp .motion-feedback-press { transition-property: background-color, color, border-color, transform; transition-duration: var(--motion-duration-feedback); transition-timing-function: var(--motion-easing-default); }
+.cp .motion-feedback-press:active { transform: scale(var(--motion-scale-press)); }
+.cp .motion-enter-fade { animation: motion-enter-fade var(--motion-duration-enter-s) var(--motion-easing-enter) both; }
+@keyframes motion-enter-fade { from { opacity: 0; } }
+@keyframes motion-exit-fade { to { opacity: 0; } }
+.cp .motion-enter-dialog { animation: motion-enter-pop var(--motion-duration-enter-m) var(--motion-easing-enter) both; transform-origin: center; }
+@keyframes motion-enter-pop { from { opacity: 0; transform: scale(var(--motion-scale-pop)); } }
+.cp .motion-exit-dialog.is-exiting { animation: motion-exit-pop var(--motion-duration-exit-m) var(--motion-easing-exit) forwards; transform-origin: center; }
+@keyframes motion-exit-pop { to { opacity: 0; transform: scale(var(--motion-scale-pop)); } }
+.cp .motion-enter-scrim { animation: motion-enter-fade var(--motion-duration-enter-m) var(--motion-easing-enter) both; }
+.cp .motion-exit-scrim.is-exiting { animation: motion-exit-fade var(--motion-duration-exit-m) var(--motion-easing-exit) forwards; }
+.cp .motion-enter-item { interpolate-size: allow-keywords; overflow: clip; animation: motion-enter-item var(--motion-duration-enter-s) var(--motion-easing-enter) calc(var(--i, 0) * var(--motion-duration-stagger)) both; }
+@keyframes motion-enter-item { from { opacity: 0; block-size: 0; } }
+.cp .motion-exit-item.is-exiting { interpolate-size: allow-keywords; overflow: clip; animation: motion-exit-item var(--motion-duration-exit-s) var(--motion-easing-exit) forwards; }
+@keyframes motion-exit-item { to { opacity: 0; block-size: 0; } }
+.cp .motion-enter-sheet { animation: motion-enter-sheet var(--motion-duration-enter-m) var(--motion-easing-enter) both; }
+@keyframes motion-enter-sheet { from { transform: translateY(100%); } }
+.cp .motion-exit-sheet.is-exiting { animation: motion-exit-sheet var(--motion-duration-exit-m) var(--motion-easing-exit) forwards; }
+@keyframes motion-exit-sheet { to { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) {
+  .cp .motion-enter-sheet { animation-name: motion-enter-fade; }
+  .cp .motion-exit-sheet.is-exiting { animation-name: motion-exit-fade; }
+}
+.cp .motion-enter-sheet[data-motion-edge="start"] { animation-name: motion-enter-sheet-start; }
+@keyframes motion-enter-sheet-start { from { transform: translateX(-100%); } }
+.cp .motion-exit-sheet[data-motion-edge="start"].is-exiting { animation-name: motion-exit-sheet-start; }
+@keyframes motion-exit-sheet-start { to { transform: translateX(-100%); } }
+@media (prefers-reduced-motion: reduce) {
+  .cp .motion-enter-sheet[data-motion-edge="start"] { animation-name: motion-enter-fade; }
+  .cp .motion-exit-sheet[data-motion-edge="start"].is-exiting { animation-name: motion-exit-fade; }
+}
+.cp .motion-enter-pop { animation: motion-enter-pop var(--motion-duration-enter-s) var(--motion-easing-enter) both; }
+.cp .motion-exit-pop.is-exiting { animation: motion-exit-pop var(--motion-duration-exit-s) var(--motion-easing-exit) forwards; }
+.cp .motion-enter-toast { animation: motion-enter-toast var(--motion-duration-enter-m) var(--motion-easing-enter) both; }
+@keyframes motion-enter-toast { from { opacity: 0; transform: translateY(calc(var(--motion-distance-m) * -1)); } }
+.cp .motion-exit-toast.is-exiting { animation: motion-exit-toast var(--motion-duration-exit-s) var(--motion-easing-exit) forwards; }
+@keyframes motion-exit-toast { to { opacity: 0; transform: translateY(calc(var(--motion-distance-m) * -1)); } }
+@media (prefers-reduced-motion: reduce) {
+  .cp .motion-enter-item { animation-name: motion-enter-fade; }
+  .cp .motion-exit-item.is-exiting { animation-name: motion-exit-fade; }
+}

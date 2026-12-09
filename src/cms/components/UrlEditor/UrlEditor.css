@@ -1,0 +1,8 @@
+.url-edit { display: flex; flex-direction: column; gap: 4px; width: 420px; max-width: 100%; position: relative; }
+.text-field {
+  display: flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 8px; background: var(--surface-bg-primary); cursor: text;
+  box-shadow: inset 0 0 0 2px var(--border-interactive); transition: box-shadow 120ms var(--ease);
+}
+.text-field.is-error { box-shadow: inset 0 0 0 2px var(--text-critical); }
+.text-field-prefix { font-size: 14px; line-height: 18px; letter-spacing: -0.45px; color: var(--text-placeholder); white-space: pre; }
+.text-field-input { flex: 1; min-width: 0; height: 18px; border: 0; padding: 0; background: transparent; outline: none; font-family: inherit; font-size: 14px; line-height: 18px; letter-spacing: -0.45px; color: var(--text-primary); caret-color: var(--text-interactive); }

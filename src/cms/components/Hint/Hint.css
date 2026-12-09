@@ -1,0 +1,4 @@
+.hint { display: flex; align-items: flex-start; gap: 4px; padding-left: 12px; font-size: 13px; line-height: 16px; letter-spacing: -0.4px; color: var(--text-quaternary); }
+.hint--14 { padding-left: 14px; }
+.hint-icon { display: flex; padding-top: 2px; color: var(--icon-tertiary); }
+.hint--error, .hint--error .hint-icon { color: var(--text-critical); }

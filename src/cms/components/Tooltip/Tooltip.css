@@ -1,0 +1,9 @@
+/* Dark tooltip with an arrow (Figma "tooltip"), used on the URL lock button. */
+.tooltip {
+  max-width: 320px; padding: 6px 12px; border-radius: 6px; background: var(--opacity-96); color: var(--text-inverted); backdrop-filter: blur(24px);
+  font-size: 14px; line-height: 18px; letter-spacing: -0.45px; white-space: nowrap;
+}
+.tooltip-arrow svg { display: block; fill: var(--opacity-96); }
+.tooltip[data-placement='bottom'] { margin-top: 6px; }
+.tooltip[data-entering] { animation: tip-in 140ms var(--ease); }
+.tooltip[data-exiting] { animation: tip-in 100ms var(--ease) reverse; }

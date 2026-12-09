@@ -1,0 +1,18 @@
+/* Radar scoring table */
+.cp .table-wrap { border: 1px solid var(--line); border-radius: 8px; overflow-x: auto; background: var(--bg); }
+.cp table { border-collapse: collapse; width: 100%; min-width: 862px; }
+.cp th, .cp td { height: 36px; padding: 6px 12px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; white-space: nowrap; }
+.cp th { color: var(--fg-2); padding-top: 0; padding-bottom: 0; }
+.cp th:last-child, .cp td:last-child { border-right: 0; }
+.cp .company { display: flex; align-items: center; gap: 4px; }
+.cp .company span { flex: 1; }
+.cp .badge { display: inline-block; font-size: 12px; line-height: 16px; padding: 2px 6px; border-radius: 4px; }
+.cp .b-reject { background: var(--no-token-score-red-bg); color: var(--text-critical); }
+.cp .b-orange { background: var(--no-token-score-orange-bg); color: var(--no-token-score-orange-text); }
+.cp .b-red { background: var(--no-token-score-red2-bg); color: var(--no-token-score-red2-text); }
+.cp .b-blue { background: var(--no-token-score-blue-bg); color: var(--no-token-score-blue-text); }
+.cp .b-gray { background: var(--no-token-score-grey-bg); color: var(--no-token-score-grey-text); }
+.cp td.more { width: 44px; padding: 0 12px; }
+.cp .table-foot { height: 36px; display: flex; justify-content: flex-end; align-items: center; padding: 4px; }
+.cp .dl { height: 28px; display: inline-flex; align-items: center; gap: 6px; padding: 0 8px; border-radius: 6px; font-size: 12px; line-height: 16px; color: var(--fg-2); }
+.cp .dl:hover { background: var(--hover); }

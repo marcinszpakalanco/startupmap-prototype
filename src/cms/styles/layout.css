@@ -1,0 +1,4 @@
+/* App shell: navigation on the left, the page (.main) on the right. */
+.app { display: flex; min-height: 100vh; }
+.main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.main { transition: margin-right 240ms var(--ease); }

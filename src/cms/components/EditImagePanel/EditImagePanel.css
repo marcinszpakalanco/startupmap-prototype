@@ -1,0 +1,18 @@
+/* "Edit image" side panel, 344 wide; the page makes room for it (Figma "Post creation / Image" 05–07). */
+.app:has(.side-panel) .main { margin-right: 344px; }
+.side-panel { position: fixed; top: 0; right: 0; bottom: 0; width: 344px; z-index: 5; background: var(--surface-bg-primary); box-shadow: inset 1px 0 0 var(--border-04); padding: 16px 12px 12px; display: flex; flex-direction: column; animation: panel-in 240ms var(--ease); }
+@keyframes panel-in { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+.side-panel-head { display: flex; align-items: center; justify-content: space-between; height: 48px; margin: 0 -4px 0 0; padding-left: 4px; }
+.side-panel-title { font-size: 16px; line-height: 24px; letter-spacing: -0.5px; color: var(--text-primary); }
+.side-panel-body { flex: 1; }
+.ai-input { min-height: 226px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--border-08); padding: 10px; display: flex; flex-direction: column; cursor: text; transition: box-shadow 160ms var(--ease); }
+.ai-input:focus-within { box-shadow: inset 0 0 0 1px var(--border-20); }
+.ai-input-top { display: flex; flex-direction: column; gap: 8px; }
+.ai-input-label { font-size: 12px; line-height: 16px; letter-spacing: -0.35px; color: var(--text-placeholder); }
+.ai-input-thumb { width: 58px; height: 57px; border-radius: 8px; object-fit: cover; animation: fade-in 240ms var(--ease); }
+.ai-input-divider { border: 0; height: 1px; background: var(--border-06); margin: 10px 0; }
+.ai-input-bottom { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+.ai-input textarea { border: 0; resize: none; padding: 0; background: transparent; font: inherit; font-size: 14px; line-height: 18px; letter-spacing: -0.45px; color: var(--text-primary); caret-color: var(--border-interactive); outline: none; }
+.ai-input textarea::placeholder { color: var(--text-placeholder); }
+.ai-input-buttons { display: flex; justify-content: space-between; }
+.ai-input-buttons svg { width: 12px; height: 12px; }

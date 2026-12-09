@@ -1,0 +1,9 @@
+/* inline editing: the 2 px caret, then the placeholder or the typed text */
+.inline-combo { flex: 1; min-width: 0; }
+.inline-field { position: relative; display: flex; align-items: center; gap: 4px; height: 20px; flex: 1; min-width: 0; cursor: text; }
+.inline-ph { font-size: 14px; line-height: 18px; letter-spacing: -0.45px; color: var(--text-placeholder); white-space: nowrap; }
+.inline-text { font-size: 14px; line-height: 18px; letter-spacing: -0.45px; color: var(--text-primary); white-space: pre; }
+.inline-input { position: absolute; inset: 0; width: 100%; opacity: 0; border: 0; padding: 0; font: inherit; font-size: 14px; cursor: text; }
+.caret { width: 2px; height: 20px; flex: none; background: var(--text-interactive); border-radius: 1px; animation: blink 1.06s steps(1, end) infinite; }
+.caret--thin { width: 1px; }
+.inline-current { display: inline-flex; align-items: center; gap: 8px; }

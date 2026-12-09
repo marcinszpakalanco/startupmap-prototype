@@ -1,0 +1,29 @@
+/* ---- Tablet and phone (below 1024): no Sidebar, All chats opens as a bottom Sheet ---- */
+@media (max-width: 1023px) {
+  .cp .side { display: none; }
+  .cp .side.open { display: flex; position: fixed; z-index: 30; inset: 0 auto 0 0; width: min(280px, 85vw); padding-top: calc(8px + env(safe-area-inset-top, 0px)); padding-left: max(8px, env(safe-area-inset-left, 0px)); box-shadow: 0 8px 24px var(--border-08); }
+  .cp .side.open .drawer-close { display: grid; }
+
+  .cp .nav-scrim { position: fixed; inset: 0; z-index: 25; background: var(--scrim); }
+  .cp .scrim.is-sheet { place-items: end stretch; padding: 162px 0 0; }
+  .cp .dialog.sheet { width: 100%; height: 100%; border-radius: 16px 16px 0 0; border-bottom: 0; }
+  .cp .sheet .grabber { display: block; width: 48px; height: 4px; border-radius: 2px; background: var(--border-16); margin: 8px auto 0; flex: none; }
+  /* Figma 31 · 768: title and search in one row, no close button */
+  .cp .sheet .dlg-top { height: auto; padding: 20px 16px 8px; }
+  .cp .sheet .dlg-head { align-items: center; gap: 16px; }
+  .cp .sheet .dlg-top .search { flex: 1; width: auto; min-width: 0; }
+  .cp .sheet .dlg-close { display: none; }
+  .cp .sheet .dlg-body { padding: 16px 8px 24px; }
+  .cp .sheet .list { width: 100%; }
+  .cp .sheet .preview, .cp .sheet .dlg-keys { display: none; }
+  .cp .sheet .li { height: 38px; }
+  /* Figma comment: icons 12px apart in Icon/Quaternary (Serenity: Foundations) */
+  .cp .sheet .li .right { display: flex; gap: 12px; }
+  .cp .sheet .li .right .ib { width: 16px; height: 16px; color: var(--color-icon-quaternary); }
+  .cp .sheet .li [data-act="open"] { display: none; }
+}
+@media (max-width: 767px) {
+  .cp .toolbar .search { display: none; }
+  .cp .scrim.is-sheet { padding-top: 134px; }
+  .cp .toast { top: calc(16px + env(safe-area-inset-top, 0px)); }
+}
