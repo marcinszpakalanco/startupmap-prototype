@@ -47,7 +47,7 @@ const token = () => { const c = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ2
 
 const D = (y, m, d, time = 9 * 60) => ({ y, m, d, time, tz: TZS[0] });
 const EMPTY_POST = { title: TITLE, author: null, date: null, funds: [], fundsTouched: false, slug: null, locked: false, tags: [], status: 'draft', dirty: false, authorRequired: false, share: { on: false, link: null, viewers: [] } };
-const FILLED = { ...EMPTY_POST, slug: slugify(TITLE), author: 'ee', date: D(2026, 12, 8, 13 * 60 + 30), funds: ['AVCF5', 'AVCF6'], tags: ['Healthcare', 'AI'] };
+const FILLED = { ...EMPTY_POST, slug: slugify(TITLE), slugAuto: false, author: 'ee', date: D(2026, 12, 8, 13 * 60 + 30), funds: ['AVCF5', 'AVCF6'], tags: ['Healthcare', 'AI'] };
 const PUBLISHED = { ...FILLED, status: 'published' };
 const LINK = '7kQ2-mR9x-a4Lp';
 const VIEWERS = [
@@ -71,7 +71,8 @@ export const PRESETS = {
   'url-auto': { post: { ...EMPTY_POST } },
   'url-open': { post: EMPTY_POST, editing: 'url' },
   'url-taken': { post: EMPTY_POST, editing: 'url', urlDraft: 'medvision-update', urlSubmit: true },
-  'url-locked': { post: { ...EMPTY_POST, slug: 'ai-diagnostics-medvision', locked: true } },
+  'url-locked': { post: { ...EMPTY_POST, slug: 'ai-diagnostics-medvision', slugAuto: false, locked: true } },
+  'url-auto-locked': { post: { ...EMPTY_POST, locked: true, slug: slugify(TITLE) } },
   'tags-open': { post: EMPTY_POST, editing: 'tags' },
   'filled-draft': { post: FILLED },
   scheduled: { post: { ...FILLED, date: D(2026, 12, 15), status: 'published' } },
@@ -94,7 +95,7 @@ export const SCENARIOS = [
   { group: 'Author', items: [['author-open', 'List opens'], ['author-change', 'Change or remove']] },
   { group: 'Date', items: [['date-open', 'Picker opens'], ['date-scheduled', 'Future date → Scheduled'], ['date-backdated', 'Past date (backdated)'], ['date-republish', 'Published, date changed']] },
   { group: 'Funds', items: [['funds-open', 'List opens'], ['funds-empty-lps', 'No fund = every LP'], ['funds-many', 'Many funds']] },
-  { group: 'URL', items: [['url-open', 'Edit the URL'], ['url-taken', 'Already used → suggestions'], ['url-locked', 'Locked']] },
+  { group: 'URL', items: [['url-open', 'Edit the URL'], ['url-taken', 'Already used → suggestions'], ['url-locked', 'Locked'], ['url-auto-locked', 'Auto URL locked']] },
   { group: 'Tags', items: [['tags-open', 'List opens']] },
   { group: 'Top bar & actions', items: [['menu-draft', 'Post actions (draft)'], ['publish-blocked', 'Publish blocked'], ['scheduled', 'Scheduled'], ['published', 'Published'], ['published-changes', 'Unpublished changes']] },
   { group: 'Share with a prospect', items: [['menu-published', '⋮ → Share'], ['share-off', 'Sharing off'], ['share-on', 'Sharing on'], ['share-viewers', 'Viewer list'], ['share-off-confirm', 'Turn sharing off']] },
@@ -501,10 +502,10 @@ function Editor({ post, setPost, preset, toast, go, onNavigate }) {
             </PropRow>
 
             <PropRow icon="link" label="URL" top={editing === 'url'}>
-              {editing === 'url' ? <UrlEditor initial={preset.urlDraft || slug} submitNow={preset.urlSubmit} onSave={(s) => update({ slug: s })} onClose={() => setEditing(null)} /> : (
+              {editing === 'url' ? <UrlEditor initial={preset.urlDraft || slug} submitNow={preset.urlSubmit} onSave={(s) => update({ slug: s, slugAuto: s === autoSlug })} onClose={() => setEditing(null)} /> : (
                 <span className="url-row" onMouseEnter={() => setUrlHover(true)} onMouseLeave={() => setUrlHover(false)}>
                   <Value row="URL" onPress={() => setEditing('url')} className={cx('value-btn--url', post.locked && 'is-locked')}><span className="value-text fade-in" key={slug}>/updates/{slug}</span></Value>
-                  {!post.slug && !post.locked && <Badge tone="gray">Auto</Badge>}
+                  {post.slugAuto !== false && <Badge tone={post.locked ? 'faded' : 'gray'}>Auto</Badge>}
                   <TooltipTrigger delay={250} closeDelay={0}>
                     <ToggleButton aria-label={post.locked ? 'Unlock URL' : 'Lock URL'} isSelected={post.locked} onChange={(l) => update({ locked: l, slug: l ? slug : null })}
                       className={cx('btn-icon', 'btn-icon--32', 'url-lock', (urlHover || post.locked) && 'is-shown')}>
@@ -563,13 +564,16 @@ function Editor({ post, setPost, preset, toast, go, onNavigate }) {
             <hr className="share-divider reveal" />
             <span className="share-viewers-title reveal">{post.share.viewers.length ? `Viewers · ${post.share.viewers.length}` : 'Viewers'}</span>
             {post.share.viewers.length ? (
-              <div className="inline-table" role="table" aria-label="Viewers">
-                {post.share.viewers.map((v, i) => (
-                  <div key={v.email} className="inline-row row-in" role="row" style={{ animationDelay: `${i * 40}ms` }}>
-                    <span className="inline-cell inline-cell--label" role="cell">{v.email}</span>
-                    <span className="inline-cell" role="cell">{v.opens} {v.opens === 1 ? 'open' : 'opens'} · last {v.last}</span>
-                  </div>
-                ))}
+              <div className="embedded-table reveal">
+                <table aria-label="Viewers">
+                  <colgroup><col style={{ width: 180 }} /><col style={{ width: 80 }} /><col /></colgroup>
+                  <thead><tr><th scope="col">Email</th><th scope="col">Opens</th><th scope="col">Last opened</th></tr></thead>
+                  <tbody>
+                    {post.share.viewers.map((v, i) => (
+                      <tr key={v.email} className="row-in" style={{ animationDelay: `${i * 40}ms` }}><td>{v.email}</td><td>{v.opens}</td><td>{v.last}</td></tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
             ) : <div className="reveal"><EmptyState heading="No one has opened the link yet" sub="Emails appear here after someone unlocks the post" /></div>}
           </>

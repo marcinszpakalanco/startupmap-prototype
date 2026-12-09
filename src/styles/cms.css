@@ -177,8 +177,6 @@ img { display: block; }
   font-size: 14px; line-height: 18px; letter-spacing: -0.45px; color: var(--text-primary); border-radius: 4px;
   transition: background-color 120ms var(--ease), box-shadow 120ms var(--ease);
 }
-.value-btn[data-hovered] { background: var(--o04); box-shadow: 0 0 0 4px var(--o04); }
-.value-btn[data-pressed] { background: var(--o08); box-shadow: 0 0 0 4px var(--o08); }
 .value-btn[data-focus-visible] { outline-offset: 4px; }
 .value-btn > span:not(.sr-only) { display: inline-flex; align-items: center; gap: 8px; }
 .value-btn--chips, .value-btn--chips > span:not(.sr-only) { gap: 6px; }
@@ -493,3 +491,18 @@ hr.menu-sep { height: 5px; background: none; }
 .url-row { flex: 1; min-width: 0; }
 .value-btn--url { min-width: 0; }
 .value-btn--url > span:not(.sr-only) { display: block; overflow: hidden; text-overflow: ellipsis; }
+
+/* Auto badge stays on a locked URL, faded */
+.badge--faded { background: var(--o04); color: var(--text-disabled); transition: background-color 160ms var(--ease), color 160ms var(--ease); }
+.badge--gray { transition: background-color 160ms var(--ease), color 160ms var(--ease); }
+
+/* viewers: embedded table (bordered container, Serenity table header + table cell) */
+.embedded-table { border-radius: 8px; box-shadow: inset 0 0 0 1px var(--o06); overflow: hidden; background: #fff; }
+.embedded-table table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.embedded-table th, .embedded-table td { height: 36px; padding: 0 12px; text-align: left; font-weight: 400; font-size: 14px; line-height: 18px; letter-spacing: -0.45px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-right: 1px solid var(--o06); border-bottom: 1px solid var(--o06); }
+.embedded-table th { color: var(--text-tertiary); }
+.embedded-table td { color: var(--text-primary); }
+.embedded-table th:last-child, .embedded-table td:last-child { border-right: 0; }
+.embedded-table tr:last-child td { border-bottom: 0; }
+.embedded-table tbody tr { transition: background-color 100ms var(--ease); }
+.embedded-table tbody tr:hover { background: var(--o04); }
