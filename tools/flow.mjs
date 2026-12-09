@@ -2,7 +2,7 @@ import { chromium } from 'playwright';
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1728, height: 1200 } });
 const errs=[]; p.on('pageerror', e=>errs.push(e.message)); p.on('console', m=>m.type()==='error'&&errs.push(m.text()));
 const r = {};
-await p.goto('http://localhost:4173/?screen=editor'); await p.waitForTimeout(400);
+await p.goto('http://localhost:4173/cms?screen=editor'); await p.waitForTimeout(400);
 await p.getByRole('button',{name:'Publish'}).click(); await p.waitForTimeout(350);
 r.blocked = await p.getByText('Can’t publish yet').isVisible();
 await p.getByRole('button',{name:'Add author'}).click(); await p.waitForTimeout(500);

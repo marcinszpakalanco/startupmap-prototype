@@ -10,6 +10,7 @@
     "qa": "node qa/qa.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "^5.3.1",
     "@fontsource/inter": "^4.5.15",
     "@internationalized/date": "^3.12.4",
     "react": "18.3.1",

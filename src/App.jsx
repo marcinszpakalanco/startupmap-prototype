@@ -381,7 +381,7 @@ function DialogBox({ isOpen, onClose, title, children, action, className }) {
 }
 
 // ---------- editor ----------
-function Editor({ post, setPost, preset, toast, go }) {
+function Editor({ post, setPost, preset, toast, go, onNavigate }) {
   const [editing, setEditing] = useState(preset.editing || null);
   const [dialog, setDialog] = useState(preset.dialog || null);
   const [saved, setSaved] = useState('Autosaved 5m ago');
@@ -428,10 +428,10 @@ function Editor({ post, setPost, preset, toast, go }) {
           <span className="nav-collapse-space" aria-hidden="true" />
         </div>
         <div className="nav-list">
-          <a href="#" className="nav-item nav-item--copilot"><span className="nav-ico nav-ico--stars"><Icon name="stars" /></span><span className="nav-text">Copilot</span>
+          <a href="/" className="nav-item nav-item--copilot" onClick={(e) => { e.preventDefault(); onNavigate?.('copilot'); }}><span className="nav-ico nav-ico--stars"><Icon name="stars" /></span><span className="nav-text">Copilot</span>
             <span className="nav-add" aria-hidden="true"><Icon name="plus-8" /></span></a>
           <a href="#" className="nav-item"><span className="nav-ico"><Icon name="skyscrapers" /></span><span className="nav-text">Portfolio</span></a>
-          <a href="#" className="nav-item is-current" aria-current="page"><span className="nav-ico"><Icon name="details" /></span><span className="nav-text">CMS</span></a>
+          <a href="/cms" className="nav-item is-current" aria-current="page" onClick={(e) => e.preventDefault()}><span className="nav-ico"><Icon name="details" /></span><span className="nav-text">CMS</span></a>
           <a href="#" className="nav-item"><span className="nav-ico"><Icon name="leafs" /></span><span className="nav-text">Dealflow</span></a>
         </div>
         <div className="nav-me"><Avatar photo="me" size={32} /></div>
@@ -556,7 +556,7 @@ function Editor({ post, setPost, preset, toast, go }) {
           <>
             <div className="share-link reveal">
               <div className="share-link-field">
-                <a href="?screen=gate" className="share-link-text" onClick={(e) => { e.preventDefault(); go('gate'); }}>avcf.com/s/{post.share.link}</a>
+                <a href="/cms?screen=gate" className="share-link-text" onClick={(e) => { e.preventDefault(); go('gate'); }}>avcf.com/s/{post.share.link}</a>
                 <RButton aria-label="Copy link" className="share-copy" onPress={() => { navigator.clipboard?.writeText(`https://avcf.com/s/${post.share.link}`).catch(() => {}); toast('Link copied'); }}><Icon name="copy" /></RButton>
               </div>
             </div>
@@ -653,7 +653,7 @@ function ScenarioPanel({ onClose, current }) {
         {SCENARIOS.map((g) => (
           <div key={g.group} className="proto-group">
             <span className="proto-group-name">{g.group}</span>
-            {g.items.map(([id, name]) => <a key={id} href={`?screen=${id}`} className={cx('proto-link', current === id && 'is-current')}>{name}</a>)}
+            {g.items.map(([id, name]) => <a key={id} href={`/cms?screen=${id}`} className={cx('proto-link', current === id && 'is-current')}>{name}</a>)}
           </div>
         ))}
       </div>
@@ -663,7 +663,7 @@ function ScenarioPanel({ onClose, current }) {
 
 // ---------- app ----------
 export const SCREENS = PRESETS;
-export function App({ initial }) {
+export function App({ initial, onNavigate }) {
   const id = PRESETS[initial] ? initial : 'editor';
   const preset = PRESETS[id];
   const [post, setPost] = useState(preset.post);
@@ -677,7 +677,7 @@ export function App({ initial }) {
   }, []);
   return (
     <>
-      {screen === 'editor' && <Editor post={post} setPost={setPost} preset={preset} toast={toast} go={setScreen} />}
+      {screen === 'editor' && <Editor post={post} setPost={setPost} preset={preset} toast={toast} go={setScreen} onNavigate={onNavigate} />}
       {screen === 'gate' && <Gate post={post} setPost={setPost} go={setScreen} preset={preset} />}
       {screen === 'unlocked' && <Unlocked post={post} />}
       {screen === 'inactive' && <Inactive />}

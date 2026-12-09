@@ -7,7 +7,7 @@ const p = await b.newPage({ viewport: { width: 1728, height: 1200 }, deviceScale
 const errs = []; p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
 for (const pair of pairs) {
   const [id, ref] = pair.split(':');
-  await p.goto(`http://localhost:4173/?screen=${id}`); await p.waitForTimeout(700);
+  await p.goto(`http://localhost:4173/cms?screen=${id}`); await p.waitForTimeout(700);
   await p.mouse.move(5, 1195); await p.addStyleTag({ content: '.caret{animation:none!important;opacity:1!important}' });
   await p.screenshot({ path: `/home/claude/figspec/cmp/${id}.png` });
 }
