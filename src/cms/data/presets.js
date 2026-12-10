@@ -1,4 +1,4 @@
-// Every state of the Figma screens, reachable by URL: /cms?screen=<id>. Press ? in the prototype for the list.
+// Every state of the Figma screens, reachable by URL: /cms?screen=<id>. Press ? in the prototype for the PrototypePanel.
 // A preset sets the post and, optionally, which screen, editor, dialog or menu is open.
 import { CAPTION, FUNDS, IMAGES, LINK, TITLE, VIEWERS } from './demo.js';
 import { D } from './dates.js';

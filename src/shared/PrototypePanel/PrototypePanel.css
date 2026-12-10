@@ -1,0 +1,36 @@
+/* Serenity 2 PrototypePanel (component set 14de14d5…, "type=web"): 320 wide, radius 16, Surface/Floating with
+   the Elevation/Overlay shadows, fixed 16 px from the top and the right edge, Z-index above toasts.
+   It is prototype chrome, so it uses Serenity 2 tokens (--s2-*), unlike the product screens (Serenity 1). */
+.pp { position: fixed; top: 16px; right: 16px; z-index: 100; width: 320px; max-height: calc(100vh - 32px); display: flex; flex-direction: column; border-radius: 16px; background: var(--s2-surface-floating); box-shadow: inset 0 0 0 1px var(--s2-stroke-elevated), var(--s2-elevation-overlay); font-family: 'Inter Variable', 'Inter', sans-serif; outline: none; animation: pp-in 200ms cubic-bezier(0.2, 0, 0, 1); }
+@keyframes pp-in { from { opacity: 0; transform: translateY(-8px) scale(0.98); } }
+.pp-header { height: 44px; flex: none; display: flex; align-items: center; gap: 8px; padding: 8px 8px 4px 12px; }
+.pp-title { flex: 1; font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: -0.1px; color: var(--s2-text-primary); }
+.pp-close { width: 32px; height: 32px; border: 0; padding: 0; border-radius: 9999px; display: grid; place-items: center; background: transparent; color: var(--s2-icon-secondary); cursor: pointer; transition: background-color 100ms; }
+.pp-close[data-hovered] { background: var(--s2-fill-tertiary-hover); }
+.pp-close[data-focus-visible], .pp-segment[data-focus-visible] { outline: 2px solid var(--s2-stroke-focus-neutral); outline-offset: 2px; }
+.pp-tooltip { padding: 2px 6px; border-radius: 6px; background: var(--s2-text-primary); color: var(--s2-surface-floating); font-size: 12px; line-height: 16px; }
+.pp-tooltip kbd { font: inherit; }
+.pp-width { flex: none; padding: 4px 12px 8px; }
+.pp-segmented { display: flex; padding: 2px; border-radius: 9999px; background: var(--s2-surface-sunken); }
+.pp-segment { flex: 1; height: 40px; border: 0; border-radius: 9999px; background: transparent; font: inherit; font-size: 14px; line-height: 20px; letter-spacing: -0.1px; color: var(--s2-text-secondary); cursor: pointer; transition: background-color 150ms, color 150ms, box-shadow 150ms; }
+.pp-segment[data-selected] { background: var(--s2-surface-default); color: var(--s2-text-primary); box-shadow: var(--s2-elevation-raised); }
+.pp-search-area { flex: none; padding: 0 12px 4px; }
+.pp-search { display: block; }
+.pp-search-input { width: 100%; height: 44px; border: 0; border-radius: 9999px; padding: 10px 12px; background: var(--s2-surface-sunken); font: inherit; font-size: 16px; line-height: 24px; letter-spacing: -0.1px; color: var(--s2-text-primary); outline: none; }
+.pp-search-input::placeholder { color: var(--s2-text-placeholder); }
+.pp-search-input[data-focused] { box-shadow: inset 0 0 0 2px var(--s2-stroke-focus-neutral); }
+.pp-search-input::-webkit-search-cancel-button { display: none; }
+.pp-list { flex: 1; min-height: 0; overflow: auto; padding: 4px; outline: none; display: flex; flex-direction: column; gap: 2px; }
+.pp-section { display: flex; flex-direction: column; gap: 2px; }
+.pp-section-title { height: 32px; padding: 8px 8px 4px; font-size: 14px; line-height: 20px; letter-spacing: -0.1px; color: var(--s2-text-tertiary); }
+.pp-item { height: 32px; flex: none; display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 8px; font-size: 14px; line-height: 20px; letter-spacing: -0.1px; color: var(--s2-text-primary); cursor: pointer; outline: none; }
+.pp-item[data-hovered], .pp-item[data-focused] { background: var(--s2-fill-tertiary-hover); }
+.pp-item[data-focus-visible] { box-shadow: inset 0 0 0 2px var(--s2-stroke-focus-neutral); }
+.pp-item.is-current { font-weight: 500; }
+.pp-item-label { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pp-item-check { flex: none; color: var(--s2-icon-secondary); }
+.pp-empty { padding: 16px 8px; font-size: 14px; line-height: 20px; color: var(--s2-text-tertiary); }
+/* width preview: the prototype runs in a frame of the chosen width */
+.pp-stage { position: fixed; inset: 0; display: flex; justify-content: center; background: var(--s2-surface-sunken); }
+.pp-stage iframe { height: 100%; border: 0; background: var(--s2-surface-default); box-shadow: var(--s2-elevation-raised); }
+@media (max-width: 767px) { .pp { display: none; } }   /* "a phone has no panel" */

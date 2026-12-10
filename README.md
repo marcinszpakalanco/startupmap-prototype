@@ -22,7 +22,7 @@ src/
   main.jsx                 router: / → Copilot, /cms → CMS; loads the styles in cascade order
   styles/tokens.css        Serenity 1 tokens (colours, radius) — the only place with colour values
   styles/base.css          reset + focus ring
-  shared/                  Icon (CMS icons), cx (class names)
+  shared/                  Icon (CMS icons), cx (class names), PrototypePanel (the ? panel)
   assets/icons/            one .svg per icon, exported 1:1 from Figma (copilot/ = Copilot icons)
   assets/images/           images used in code
   cms/                     CMS — see src/cms/README.md
@@ -57,8 +57,9 @@ its behaviour: states, keyboard, errors, motion and the Figma frame it comes fro
 
 ## States and tests
 
-- Every CMS state from Figma opens directly: `/cms?screen=<id>` (list in `src/cms/data/presets.js`; press `?` in
-  the prototype). `/cms/new` opens a new post.
+- Every CMS state from Figma opens directly: `/cms?screen=<id>` (list in `src/cms/data/presets.js`).
+- Press `?` anywhere for the **PrototypePanel** (Serenity 2): pick the width (390 / 768 / 1024 / Full) and jump to any
+  Copilot or CMS scenario. See `src/shared/PrototypePanel/README.md`. `/cms/new` opens a new post.
 - `node tools/flow.mjs`, `tools/flow-new-post.mjs`, `tools/flow-copilot.mjs` click through the main flows
   (`npm run build && npm run preview` first).
 - `node tools/parity.mjs <dir>` screenshots every state; `python3 tools/pdiff.py <dirA> <dirB>` compares two runs

@@ -110,4 +110,19 @@
   --effect-center-050-medium: 0 0 14px rgba(0, 0, 0, 0.08);     /* date picker, snackbar, image buttons */
   --effect-center-060-medium: 0 0 12px rgba(0, 0, 0, 0.08);     /* dialog */
   --effect-center-070-loud: 0 0 40px rgba(0, 0, 0, 0.12);       /* dropdown (Copilot row menu) */
+
+  /* Serenity 2 tokens — only for the PrototypePanel (prototype chrome, a Serenity 2 component) */
+  --s2-surface-floating: #ffffff;   /* Surface/Floating */
+  --s2-surface-default: #ffffff;    /* Surface/Default */
+  --s2-surface-sunken: #f5f5f5;     /* Surface/Sunken */
+  --s2-text-primary: #1a1a1a;       /* Text/Primary */
+  --s2-text-secondary: #4a4a4a;     /* Text/Secondary */
+  --s2-text-tertiary: #626262;      /* Text/Tertiary */
+  --s2-text-placeholder: #626262;   /* Text/Placeholder */
+  --s2-icon-secondary: #4a4a4a;     /* Icon/Secondary */
+  --s2-fill-tertiary-hover: rgba(0, 0, 0, 0.04);   /* Fill/Tertiary/Hover */
+  --s2-stroke-elevated: rgba(255, 255, 255, 0.8);  /* Stroke/Elevated */
+  --s2-stroke-focus-neutral: #1a1a1a;              /* Stroke/Focus/Neutral */
+  --s2-elevation-overlay: 0 1px 0 rgba(0,0,0,0.08), 0 8px 24px rgba(0,0,0,0.08), 0 4px 4px rgba(0,0,0,0.04), 0 2px 2px rgba(0,0,0,0.04), 0 1px 1px rgba(0,0,0,0.04), 0 0 0 1px rgba(0,0,0,0.08);   /* Elevation/Overlay */
+  --s2-elevation-raised: 0 2px 6px rgba(0,0,0,0.04), 0 2px 2px rgba(0,0,0,0.04), 0 1px 1px rgba(0,0,0,0.12), 0 0 0 0 rgba(0,0,0,0.08);   /* SegmentedControl selection */
 }

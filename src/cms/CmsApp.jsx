@@ -1,5 +1,5 @@
 // CMS root: which screen is shown (posts list, post editor, prospect screens), the posts in the list,
-// toasts and the ? scenario panel. URL: /cms (list), /cms/new (new post), /cms?screen=<preset id>.
+// and toasts. The ? panel is the shared PrototypePanel (src/shared/PrototypePanel). URL: /cms (list), /cms/new (new post), /cms?screen=<preset id>.
 import { useEffect, useState } from 'react';
 import { authorById, AUTHORS, SEED_ROWS } from './data/demo.js';
 import { fmtDay, isFuture } from './data/dates.js';
@@ -8,7 +8,6 @@ import { FILLED, NEW_POST } from './data/posts.js';
 import { PRESETS } from './data/presets.js';
 import { Nav } from './components/Nav/Nav.jsx';
 import { Snackbars, useToasts } from './components/Snackbar/Snackbar.jsx';
-import { ScenarioPanel } from './components/ScenarioPanel/ScenarioPanel.jsx';
 import { PostsList } from './pages/PostsList/PostsList.jsx';
 import { PostEditor } from './pages/PostEditor/PostEditor.jsx';
 import { Gate, Unlocked, Inactive } from './pages/Prospect/Prospect.jsx';
@@ -27,15 +26,9 @@ export function CmsApp({ initial, onNavigate, path }) {
   const [post, setPost] = useState(preset.post || NEW_POST);
   const [screen, setScreen] = useState(preset.screen || 'editor'); // 'home' | 'editor' | 'gate' | 'unlocked' | 'inactive'
   const [rows, setRows] = useState(SEED_ROWS);
-  const [panel, setPanel] = useState(false);
   const [editorKey, setEditorKey] = useState(0); // a new key starts the editor fresh (no preset)
   const { toasts, toast, clear } = useToasts();
 
-  // ? toggles the scenario panel (not while typing)
-  useEffect(() => {
-    const k = (e) => { const typing = /INPUT|TEXTAREA/.test(document.activeElement?.tagName); if (e.key === '?' && !typing) { e.preventDefault(); setPanel((p) => !p); } };
-    addEventListener('keydown', k); return () => removeEventListener('keydown', k);
-  }, []);
   // browser Back from the editor returns to the list
   useEffect(() => {
     const f = () => { if (location.pathname.replace(/\/+$/, '').endsWith('/cms')) setScreen('home'); };
@@ -66,7 +59,6 @@ export function CmsApp({ initial, onNavigate, path }) {
       {screen === 'unlocked' && <Unlocked post={post} />}
       {screen === 'inactive' && <Inactive />}
       <Snackbars toasts={toasts} onDismiss={clear} />
-      {panel && <ScenarioPanel current={id} onClose={() => setPanel(false)} />}
     </>
   );
 }
