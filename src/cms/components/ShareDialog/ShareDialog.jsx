@@ -33,11 +33,11 @@ export function ShareDialog({ post, setPost, dialog, setDialog, toast, onOpenLin
               {post.share.viewers.length ? (
                 <div className="embedded-table reveal">
                   <table aria-label="Viewers">
-                    <colgroup><col style={{ width: 180 }} /><col style={{ width: 80 }} /><col /></colgroup>
-                    <thead><tr><th scope="col">Email</th><th scope="col">Opens</th><th scope="col">Last opened</th></tr></thead>
+                    <colgroup><col /><col style={{ width: 72 }} /><col style={{ width: 107 }} /><col style={{ width: 107 }} /></colgroup>
+                    <thead><tr><th scope="col">Email</th><th scope="col">Opens</th><th scope="col">First opened</th><th scope="col">Last opened</th></tr></thead>
                     <tbody>
                       {post.share.viewers.map((v, i) => (
-                        <tr key={v.email} className="row-in" style={{ animationDelay: `${i * 40}ms` }}><td>{v.email}</td><td>{v.opens}</td><td>{v.last}</td></tr>
+                        <tr key={v.email} className="row-in" style={{ animationDelay: `${i * 40}ms` }}><td>{v.email}</td><td>{v.opens}</td><td>{v.first}</td><td>{v.last}</td></tr>
                       ))}
                     </tbody>
                   </table>

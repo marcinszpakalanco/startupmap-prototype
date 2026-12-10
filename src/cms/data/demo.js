@@ -18,10 +18,11 @@ export const BODY = 'The healthcare diagnostics industry is undergoing a fundame
 
 // share with a prospect
 export const LINK = '7kQ2-mR9x-a4Lp';
+// one row per email that unlocked the post (Linear APP-2595: first opened, last opened, open count)
 export const VIEWERS = [
-  { email: 'anna@northwind.vc', opens: 4, last: '9:40am Dec 8, 2026' },
-  { email: 'j.kim@harborlp.com', opens: 1, last: '4:05pm Dec 4, 2026' },
-  { email: 'mark@ridgecap.com', opens: 2, last: '8:02am Dec 7, 2026' },
+  { email: 'anna@northwind.vc', opens: 4, first: 'Dec 2, 2026', last: 'Dec 8, 2026' },
+  { email: 'j.kim@harborlp.com', opens: 1, first: 'Dec 4, 2026', last: 'Dec 4, 2026' },
+  { email: 'mark@ridgecap.com', opens: 2, first: 'Dec 5, 2026', last: 'Dec 7, 2026' },
 ];
 
 // image block (Figma "Post creation / Image")

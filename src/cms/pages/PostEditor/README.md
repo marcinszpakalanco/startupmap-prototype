@@ -14,7 +14,7 @@ Figma: section 603:7456 (properties, top bar, actions, sharing) and "Post creati
 - The post state (via `setPost`), which property editor, dialog, side panel and lightbox is open.
 - `update(patch)`: every edit; autosave text + "Unpublished changes" on a published post.
 - Publish: needs an author ("Can’t publish yet" → Add author opens the Author editor). A post without a date gets today as its date. Toasts: "Published on avcf.com", "Scheduled for …", "Changes published".
-- Unpublish (also turns sharing off), Archive, Delete (asks first).
+- Unpublish and Archive (both turn sharing off, the link stops working), Delete (asks first).
 
 ## Layout
 - Article 676 wide, centred in the space next to the navigation (rounded up to a whole pixel, as Figma), 72 px from the top.

@@ -55,8 +55,9 @@ export function PostEditor({ post, setPost, preset, toast, go, onNavigate, onBac
     if (k === 'share') setDialog('share');
     if (k === 'schedule') setDialog('schedule');
     if (k === 'preview') toast('Preview opened in a new tab');
+    // unpublishing or archiving turns sharing off: the link dies for good (a new one is made if sharing is turned on again)
     if (k === 'unpublish') { setPost((p) => ({ ...p, status: 'draft', dirty: false, share: NO_SHARE })); toast('Unpublished'); }
-    if (k === 'archive') { setPost((p) => ({ ...p, status: 'draft', dirty: false })); toast('Post archived'); }
+    if (k === 'archive') { setPost((p) => ({ ...p, status: 'draft', dirty: false, share: NO_SHARE })); toast('Post archived'); }
     if (k === 'delete') setDialog('delete');
   };
   const schedule = (d) => {

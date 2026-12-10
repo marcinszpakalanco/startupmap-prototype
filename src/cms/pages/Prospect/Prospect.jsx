@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Button as RButton } from 'react-aria-components';
 import { cx } from '../../../shared/cx.js';
 import { authorById, BODY } from '../../data/demo.js';
-import { fmtDay } from '../../data/dates.js';
+import { fmtDay, TODAY } from '../../data/dates.js';
 import { EmptyState } from '../../components/EmptyState/EmptyState.jsx';
 import { Hint } from '../../components/Hint/Hint.jsx';
 
@@ -18,7 +18,13 @@ export function Gate({ post, setPost, go, preset }) {
   const submit = (e) => {
     e.preventDefault();
     if (!EMAIL.test(email) || /\.co$/i.test(email) && preset.gateEmail === email) { setErr(true); setN((x) => x + 1); return; }
-    setPost((p) => ({ ...p, share: { ...p.share, viewers: [{ email, opens: 1, last: '10:05am Dec 9, 2026' }, ...p.share.viewers.filter((v) => v.email !== email)] } }));
+    // record the email: a returning email counts one more open and keeps its first date
+    const today = fmtDay(TODAY);
+    setPost((p) => {
+      const before = p.share.viewers.find((v) => v.email === email);
+      const row = before ? { ...before, opens: before.opens + 1, last: today } : { email, opens: 1, first: today, last: today };
+      return { ...p, share: { ...p.share, viewers: [row, ...p.share.viewers.filter((v) => v.email !== email)] } };
+    });
     go('unlocked');
   };
   if (!post.share.on) return <Inactive />;
