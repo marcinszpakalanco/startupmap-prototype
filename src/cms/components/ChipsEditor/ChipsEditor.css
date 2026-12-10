@@ -1,6 +1,6 @@
 /* ---------- dropdown: tags (funds, tags) ---------- */
 .dropdown-tags {
-  width: 320px; background: var(--surface-bg-primary); border-radius: 8px; padding: 12px 4px 6px; box-shadow: inset 0 0 0 1px var(--opacity-08), var(--shadow-menu); outline: none;
+  width: 320px; background: var(--surface-bg-primary); border-radius: 8px; padding: 12px 4px 6px; box-shadow: inset 0 0 0 1px var(--opacity-08), var(--effect-bottom-060-medium); outline: none;
 }
 .dropdown-tags-dialog { outline: none; display: flex; flex-direction: column; gap: 8px; }
 .dropdown-tags-input {

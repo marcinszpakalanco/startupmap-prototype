@@ -29,20 +29,22 @@ export function ShareDialog({ post, setPost, dialog, setDialog, toast, onOpenLin
                 </div>
               </div>
               <hr className="share-divider reveal" />
-              <span className="share-viewers-title reveal">{post.share.viewers.length ? `Viewers · ${post.share.viewers.length}` : 'Viewers'}</span>
               {post.share.viewers.length ? (
                 <div className="embedded-table reveal">
+                  <div className="embedded-table-title">Viewers · {post.share.viewers.length}</div>
                   <table aria-label="Viewers">
                     <colgroup><col /><col style={{ width: 72 }} /><col style={{ width: 107 }} /><col style={{ width: 107 }} /></colgroup>
                     <thead><tr><th scope="col">Email</th><th scope="col">Opens</th><th scope="col">First opened</th><th scope="col">Last opened</th></tr></thead>
                     <tbody>
                       {post.share.viewers.map((v, i) => (
-                        <tr key={v.email} className="row-in" style={{ animationDelay: `${i * 40}ms` }}><td>{v.email}</td><td>{v.opens}</td><td>{v.first}</td><td>{v.last}</td></tr>
+                        <tr key={v.email} className="row-in" style={{ animationDelay: `${i * 40}ms` }}>
+                          <td>{v.email}</td><td className="is-number">{v.opens}</td><td className="is-date">{v.first}</td><td className="is-date">{v.last}</td>
+                        </tr>
                       ))}
                     </tbody>
                   </table>
                 </div>
-              ) : <div className="reveal"><EmptyState heading="No one has opened the link yet" sub="Emails appear here after someone unlocks the post" /></div>}
+              ) : <div className="reveal"><div className="embedded-table-title">Viewers</div><EmptyState heading="No one has opened the link yet" sub="Emails appear here after someone unlocks the post" /></div>}
             </>
           )}
         </DialogBox>

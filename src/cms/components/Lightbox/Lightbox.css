@@ -1,4 +1,4 @@
-.lightbox { position: fixed; inset: 0; z-index: 30; background: var(--no-token-lightbox); display: grid; place-items: center; padding: 48px; }
+.lightbox { position: fixed; inset: 0; z-index: 30; background: var(--opacity-88); display: grid; place-items: center; padding: 48px; }
 .lightbox[data-entering] { animation: fade-in 180ms var(--ease); }
 .lightbox-modal, .lightbox-dialog { outline: none; }
 .lightbox img { max-width: calc(100vw - 96px); max-height: calc(100vh - 96px); border-radius: 8px; display: block; }

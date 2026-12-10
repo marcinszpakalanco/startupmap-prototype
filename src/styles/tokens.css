@@ -1,7 +1,9 @@
 /* Serenity 1 tokens — the variables the Figma files use (Startupmap – CMS, Startupmap Dashboard).
    Name = the Figma variable name in kebab case: "Text/Primary" → --text-primary.
-   Values were read from Figma (light mode, Dec 9, 2026). The product moves to Serenity 2.0 in its next version;
-   until then every colour in the CSS is one of these variables, or one of the "no token" values at the bottom. */
+   Values were read from the Serenity 1 libraries (Serenity: Foundations, Serenity: Components, Serenity 1.0: Styles;
+   light mode, Dec 10, 2026). Nothing here is invented: hover, selected and error colours come from the state
+   variants of the Serenity components (button, text field, upload, table row, checkbox, badge…).
+   The product moves to Serenity 2.0 in its next version. */
 :root {
   /* Text */
   --text-primary: #0a0a0a;
@@ -31,19 +33,27 @@
   --surface-highlight: #516dff;
   --surface-highlight-medium: #e5eafd;
   --surface-positive-medium: #dff2e5;
+  --surface-02: #f3f3f3;
+  --surface-highlight-silent: #e9eff9;     /* table row selected, upload hover */
+  --surface-attentive-silent: #fff7e0;     /* table row new */
+  --surface-critical: #cd3535;
+  --surface-critical-silent: #ffeaea;      /* badge red, menu item critical hover, table row error */
 
   /* Border */
   --border-04: rgba(0, 0, 0, 0.04);
   --border-06: rgba(0, 0, 0, 0.06);
   --border-08: rgba(0, 0, 0, 0.08);
+  --border-10: rgba(0, 0, 0, 0.10);         /* checkbox default */
   --border-16: rgba(0, 0, 0, 0.16);
   --border-20: rgba(0, 0, 0, 0.20);
+  --border-24: rgba(0, 0, 0, 0.24);         /* text field / select hover */
   --border-contrast: #0a0a0a;
   --border-interactive: #3f51f4;
   --border-critical: #cd3535;
 
   /* Button */
   --button-surface-primary: #3f51f4;
+  --button-surface-primary-hover: #2027c3;   /* button primary hover (no pressed variant in Serenity 1) */
   --button-surface-alternative: #ffffff;
   --button-surface-alternative-hover: #eaeaea;
   --button-surface-disabled: rgba(0, 0, 0, 0.06);
@@ -54,12 +64,15 @@
   --button-content-disabled: rgba(0, 0, 0, 0.16);
 
   /* Opacity */
+  --opacity-02: rgba(0, 0, 0, 0.02);
   --opacity-04: rgba(0, 0, 0, 0.04);
   --opacity-06: rgba(0, 0, 0, 0.06);
   --opacity-08: rgba(0, 0, 0, 0.08);
   --opacity-10: rgba(0, 0, 0, 0.10);
   --opacity-12-inverted: rgba(255, 255, 255, 0.12);
   --opacity-48: rgba(0, 0, 0, 0.48);
+  --opacity-80: rgba(0, 0, 0, 0.80);
+  --opacity-88: rgba(0, 0, 0, 0.88);
   --opacity-96: rgba(0, 0, 0, 0.96);
   --opacity-bg-overlay: rgba(0, 0, 0, 0.48);
 
@@ -71,6 +84,12 @@
   --accent-cucumber-10: rgba(0, 199, 65, 0.14);
   --accent-cucumber-80: #177335;
   --accent-sun-80: #725c00;
+  --accent-plum-10: rgba(86, 0, 194, 0.13);
+  --accent-plum-60: #8a2bff;
+  --accent-pumpkin-10: rgba(255, 149, 1, 0.20);
+  --accent-pumpkin-80: #b55700;
+  --accent-sky-10: rgba(0, 96, 255, 0.12);
+  --accent-sky-80: #375fc4;
   --color-sun-10: rgba(255, 189, 0, 0.22); /* "Primitives old" collection */
 
   /* Radius (Assigned collection) */
@@ -80,47 +99,13 @@
   --radius-m: 8px;    /* 32–52 px elements, dropdowns, modals */
   --radius-full: 9999px;
 
-  /* ---------- no Serenity 1 token ----------
-     Values the Figma frames use as raw colours (not bound to a variable). Kept here, named by
-     what they do, so they are easy to find and to replace when Serenity 2.0 lands. */
-  --no-token-primary-hover: #3344e0;      /* primary button, hover (not in Figma; darker step of blue-60) */
-  --no-token-primary-pressed: #2b3bc9;    /* primary button, pressed */
-  --no-token-critical-hover: #b92e2e;     /* critical button, hover */
-  --no-token-border-hover: rgba(0, 0, 0, 0.32);   /* field and checkbox outline on hover */
-  --no-token-required: #dc2626;           /* "Required to publish" (Figma raw red) */
-  --no-token-zinc-500: #71717a;           /* embedded-table texts (component from the web kit) */
-  --no-token-zinc-600: #52525b;
-  --no-token-zinc-200: #e4e4e7;
-  --no-token-upload-hover: #f1f1f6;       /* image upload box, hover */
-  --no-token-row-hover: rgba(0, 0, 0, 0.02);
-  --no-token-panel-shadow: rgba(0, 0, 0, 0.12);  /* scenario panel (prototype only) */
-  --no-token-image-scrim: rgba(0, 0, 0, 0.8);     /* gradient over an image on hover (Figma raw) */
-  --no-token-lightbox: rgba(0, 0, 0, 0.88);
-  --no-token-selected-row: rgba(77, 99, 253, 0.04);
-  --no-token-new-row: rgba(77, 99, 253, 0.12);
-  --no-token-error-field: rgba(205, 53, 53, 0.06);
-  /* list status badges (Figma "CMS / Home" raw values, Tailwind palette) */
-  --no-token-badge-green-bg: #f0fdf4;  --no-token-badge-green-text: #166534;
-  --no-token-badge-violet-bg: #faf5ff; --no-token-badge-violet-text: #581c87;
-  --no-token-badge-grey-bg: #fafafa;   --no-token-badge-grey-text: #737373;
-  --no-token-badge-blue-bg: #f0f9ff;   --no-token-badge-blue-text: #075985;
-  --no-token-badge-yellow-bg: #fefce8; --no-token-badge-yellow-text: #854d0e;
 
-  /* Copilot (Figma "Startupmap Dashboard" raw values) */
-  --no-token-logo-tile: rgba(149, 149, 159, 0.10);
-  --no-token-composer-border: rgba(0, 0, 0, 0.24);
-  --no-token-dropdown-shadow: rgba(0, 0, 0, 0.12);
-  --no-token-toast-bg: #1a1a1a;
-  --no-token-toast-shadow: 0 0 0 1px rgba(0,0,0,0.08), 0 1px 0 rgba(0,0,0,0.08), 0 8px 24px rgba(0,0,0,0.08), 0 4px 4px rgba(0,0,0,0.04), 0 2px 2px rgba(0,0,0,0.04), 0 1px 1px rgba(0,0,0,0.04);
-  /* Radar scoring badges */
-  --no-token-score-red-bg: #ffeaea;
-  --no-token-score-orange-bg: #fff7ed;  --no-token-score-orange-text: #9a3412;
-  --no-token-score-red2-bg: #fff5f5;    --no-token-score-red2-text: #b91c1c;
-  --no-token-score-blue-bg: #eff6ff;    --no-token-score-blue-text: #1e3a8a;
-  --no-token-score-grey-bg: #f5f5f5;    --no-token-score-grey-text: #4a4a4a;
-
-  /* shadows (Figma effect styles, not variables) */
-  --shadow-menu: 0 4px 12px rgba(0, 0, 0, 0.05);
-  --shadow-picker: 0 0 14px rgba(0, 0, 0, 0.08);
-  --shadow-dialog: 0 0 12px rgba(0, 0, 0, 0.08);
+  /* Effect styles (Serenity: Components / Serenity 1.0: Styles), named as in Figma: "bottom/bottom 060 medium" → --effect-bottom-060-medium */
+  --effect-bottom-020-silent: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --effect-bottom-020-medium: 0 1px 2px rgba(0, 0, 0, 0.08);
+  --effect-bottom-060-medium: 0 4px 12px rgba(0, 0, 0, 0.05);   /* menus, dropdowns */
+  --effect-bottom-060-loud: 0 4px 12px rgba(0, 0, 0, 0.12);     /* toast */
+  --effect-center-050-medium: 0 0 14px rgba(0, 0, 0, 0.08);     /* date picker, snackbar, image buttons */
+  --effect-center-060-medium: 0 0 12px rgba(0, 0, 0, 0.08);     /* dialog */
+  --effect-center-070-loud: 0 0 40px rgba(0, 0, 0, 0.12);       /* dropdown (Copilot row menu) */
 }

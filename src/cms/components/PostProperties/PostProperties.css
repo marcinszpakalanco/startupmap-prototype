@@ -19,7 +19,7 @@
 .value-btn--chips { flex-wrap: wrap; }
 .value-empty { display: block; height: 20px; line-height: 18px; color: var(--text-placeholder); }
 .value-btn.is-empty { align-self: stretch; flex: 1; align-items: flex-start; }
-.value-required { color: var(--no-token-required); }
+.value-required { color: var(--text-critical); }
 .value-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .value-btn--url.is-locked { color: var(--text-disabled); }
 

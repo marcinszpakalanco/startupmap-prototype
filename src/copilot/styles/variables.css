@@ -7,7 +7,7 @@
   color-scheme: light;
   --bg: var(--surface-bg-primary);
   --side: var(--surface-bg-secondary);
-  --logo-bg: var(--no-token-logo-tile);
+  --logo-bg: var(--surface-02);
   --fg: var(--text-primary);
   --fg-2: var(--text-secondary);
   --fg-3: var(--text-tertiary);
@@ -21,7 +21,7 @@
   --line-toolbar: var(--border-04);
   --line-dialog: var(--border-08);
   --line-search: var(--border-16);
-  --line-composer: var(--no-token-composer-border);
+  --line-composer: var(--border-24);
   --scrim: var(--opacity-bg-overlay);
   --font: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
   --chat-font: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;

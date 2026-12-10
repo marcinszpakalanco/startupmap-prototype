@@ -7,11 +7,11 @@
 .cp .company { display: flex; align-items: center; gap: 4px; }
 .cp .company span { flex: 1; }
 .cp .badge { display: inline-block; font-size: 12px; line-height: 16px; padding: 2px 6px; border-radius: 4px; }
-.cp .b-reject { background: var(--no-token-score-red-bg); color: var(--text-critical); }
-.cp .b-orange { background: var(--no-token-score-orange-bg); color: var(--no-token-score-orange-text); }
-.cp .b-red { background: var(--no-token-score-red2-bg); color: var(--no-token-score-red2-text); }
-.cp .b-blue { background: var(--no-token-score-blue-bg); color: var(--no-token-score-blue-text); }
-.cp .b-gray { background: var(--no-token-score-grey-bg); color: var(--no-token-score-grey-text); }
+.cp .b-reject { background: var(--surface-critical-silent); color: var(--text-critical); }
+.cp .b-orange { background: var(--accent-pumpkin-10); color: var(--accent-pumpkin-80); }
+.cp .b-red { background: var(--surface-critical-silent); color: var(--text-critical); }
+.cp .b-blue { background: var(--accent-sky-10); color: var(--accent-sky-80); }
+.cp .b-gray { background: var(--opacity-08); color: var(--text-secondary); }
 .cp td.more { width: 44px; padding: 0 12px; }
 .cp .table-foot { height: 36px; display: flex; justify-content: flex-end; align-items: center; padding: 4px; }
 .cp .dl { height: 28px; display: inline-flex; align-items: center; gap: 6px; padding: 0 8px; border-radius: 6px; font-size: 12px; line-height: 16px; color: var(--fg-2); }

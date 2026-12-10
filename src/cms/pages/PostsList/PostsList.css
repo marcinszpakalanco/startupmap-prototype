@@ -7,7 +7,7 @@
 .segmented { height: 32px; padding: 2px; border-radius: 999px; background: var(--opacity-04); display: flex; }
 .segmented-tab { height: 28px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; font: inherit; font-size: 13px; line-height: 16px; letter-spacing: -0.4px; color: var(--text-tertiary); cursor: pointer; transition: background 160ms var(--ease), color 160ms var(--ease), box-shadow 160ms var(--ease); }
 .segmented-tab:hover { color: var(--text-primary); }
-.segmented-tab.is-active { background: var(--surface-bg-primary); color: var(--text-primary); box-shadow: 0 1px 2px var(--border-06); }
+.segmented-tab.is-active { background: var(--surface-bg-primary); color: var(--text-primary); box-shadow: var(--effect-bottom-020-medium); }
 .search-field { width: 264px; height: 36px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--border-16); display: flex; align-items: center; padding: 0 2px 0 14px; transition: box-shadow 120ms var(--ease); }
 .search-field:focus-within { box-shadow: inset 0 0 0 2px var(--text-primary); }
 .search-field input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font: inherit; font-size: 14px; line-height: 18px; letter-spacing: -0.45px; color: var(--text-primary); }
@@ -22,24 +22,24 @@
 .list td.list-pad8 { padding: 0 8px; }
 .list th.list-check, .list td.list-check { padding: 0 12px; }
 .list tbody tr { cursor: pointer; transition: background 120ms var(--ease); }
-.list tbody tr:hover { background: var(--no-token-row-hover); }
-.list tbody tr.is-selected { background: var(--no-token-selected-row); }
+.list tbody tr:hover { background: var(--surface-bg-secondary); }
+.list tbody tr.is-selected { background: var(--surface-highlight-silent); }
 .list tbody tr.row-new { animation: row-flash 1600ms var(--ease); }
-@keyframes row-flash { 0% { background: var(--no-token-new-row); } 100% { background: transparent; } }
+@keyframes row-flash { 0% { background: var(--surface-attentive-silent); } 100% { background: transparent; } }
 .list-title { display: block; overflow: hidden; text-overflow: ellipsis; }
 .list-badge { display: inline-flex; align-items: center; height: 20px; padding: 0 6px; border-radius: 6px; font-size: 12px; line-height: 16px; letter-spacing: -0.35px; }
 .list-badges { display: inline-flex; gap: 4px; }
-.list-green { background: var(--no-token-badge-green-bg); color: var(--no-token-badge-green-text); }
-.list-violet { background: var(--no-token-badge-violet-bg); color: var(--no-token-badge-violet-text); }
-.list-grey { background: var(--no-token-badge-grey-bg); color: var(--no-token-badge-grey-text); }
-.list-blue { background: var(--no-token-badge-blue-bg); color: var(--no-token-badge-blue-text); }
-.list-yellow { background: var(--no-token-badge-yellow-bg); color: var(--no-token-badge-yellow-text); }
+.list-green { background: var(--surface-positive-medium); color: var(--accent-cucumber-80); }
+.list-violet { background: var(--accent-plum-10); color: var(--accent-plum-60); }
+.list-grey { background: var(--opacity-06); color: var(--text-quaternary); }
+.list-blue { background: var(--accent-ocean-10); color: var(--accent-ocean-80); }
+.list-yellow { background: var(--color-sun-10); color: var(--accent-sun-80); }
 .list-person { display: inline-flex; align-items: center; gap: 8px; }
 .list-person img, .list-person-empty { width: 16px; height: 16px; border-radius: 999px; object-fit: cover; background: var(--opacity-06); flex: none; }
 .check { display: inline-flex; cursor: pointer; outline: none; }
-.check-box { width: 16px; height: 16px; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--opacity-10); background: var(--surface-bg-primary); position: relative; transition: background 120ms var(--ease); }
-.check[data-hovered] .check-box { box-shadow: inset 0 0 0 1px var(--no-token-border-hover); }
-.check[data-selected] .check-box { background: var(--border-interactive); box-shadow: none; }
+.check-box { width: 16px; height: 16px; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--border-10); background: var(--surface-bg-primary); position: relative; transition: background 120ms var(--ease); }
+.check[data-hovered] .check-box { box-shadow: inset 0 0 0 1px var(--border-contrast); }
+.check[data-selected] .check-box { background: var(--surface-highlight); box-shadow: inset 0 0 0 1px var(--border-08); }  /* Serenity checkbox: selected */
 .check[data-selected] .check-box::after { content: ''; position: absolute; left: 5px; top: 2px; width: 4px; height: 8px; border: solid var(--icon-inverted); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
 .check[data-focus-visible] .check-box { outline: 2px solid var(--text-interactive); outline-offset: 2px; }
 .list-empty { padding: 80px 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }

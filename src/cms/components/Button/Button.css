@@ -9,11 +9,11 @@
 .btn--48 { height: 48px; padding: 0 14px; font-size: 16px; line-height: 20px; letter-spacing: -0.5px; }
 .btn--block { width: 100%; }
 .btn--primary { background: var(--button-surface-primary); color: var(--button-content-primary); }
-.btn--primary[data-hovered] { background: var(--no-token-primary-hover); }
-.btn--primary[data-pressed] { background: var(--no-token-primary-pressed); transform: scale(0.98); }
+.btn--primary[data-hovered] { background: var(--button-surface-primary-hover); }
+.btn--primary[data-pressed] { background: var(--button-surface-primary-hover); transform: scale(0.98); }
 .btn--primary[data-disabled] { opacity: 0.4; cursor: default; }
 .btn--critical { background: var(--text-critical); color: var(--text-inverted); }
-.btn--critical[data-hovered] { background: var(--no-token-critical-hover); }
+.btn--critical[data-hovered] { background: var(--surface-critical); }
 .btn--critical[data-pressed] { transform: scale(0.98); }
 .btn--ghost { background: transparent; color: var(--text-secondary); }
 .btn--ghost[data-hovered] { background: var(--opacity-04); color: var(--text-primary); }

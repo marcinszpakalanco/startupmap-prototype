@@ -1,5 +1,5 @@
 /* ---------- date picker ---------- */
-.date-picker { width: 412px; background: var(--surface-bg-primary); border-radius: 8px; box-shadow: inset 0 0 0 1px var(--opacity-06), var(--shadow-picker); outline: none; padding: 1px; }
+.date-picker { width: 412px; background: var(--surface-bg-primary); border-radius: 8px; box-shadow: inset 0 0 0 1px var(--opacity-06), var(--effect-center-050-medium); outline: none; padding: 1px; }
 .date-picker-dialog { outline: none; }
 .dp-row { padding: 8px; display: flex; align-items: center; }
 .dp-row--time { gap: 16px; }
@@ -10,7 +10,7 @@
 .field-float--date { width: 394px; cursor: text; }
 .field-float--time { width: 96px; }
 .field-float.is-active, .field-float[data-pressed], .field-float[aria-expanded='true'] { box-shadow: inset 0 0 0 2px var(--border-interactive); }
-.field-float[data-hovered]:not(.is-active):not([aria-expanded='true']) { box-shadow: inset 0 0 0 1px var(--no-token-border-hover); }
+.field-float[data-hovered]:not(.is-active):not([aria-expanded='true']) { box-shadow: inset 0 0 0 1px var(--border-24); }
 .field-float-label { font-size: 12px; line-height: 16px; letter-spacing: -0.35px; font-weight: 500; color: var(--text-tertiary); }
 .field-float.is-active .field-float-label, .field-float[aria-expanded='true'] .field-float-label { color: var(--text-interactive); }
 .field-float-value { font-size: 16px; line-height: 20px; letter-spacing: -0.5px; color: var(--text-primary); }
@@ -26,7 +26,7 @@
   width: 282px; height: 48px; display: flex; align-items: center; gap: 12px; padding: 14px; border: 0; border-radius: 8px; background: var(--surface-bg-primary); cursor: pointer; text-align: left;
   box-shadow: inset 0 0 0 1px var(--border-20); color: var(--icon-quaternary); transition: box-shadow 120ms var(--ease);
 }
-.field-select[data-hovered] { box-shadow: inset 0 0 0 1px var(--no-token-border-hover); }
+.field-select[data-hovered] { box-shadow: inset 0 0 0 1px var(--border-24); }
 .field-select[aria-expanded='true'] { box-shadow: inset 0 0 0 2px var(--border-interactive); }
 .field-select-value { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 16px; line-height: 20px; letter-spacing: -0.5px; color: var(--text-primary); }
 .field-select svg { flex: none; }

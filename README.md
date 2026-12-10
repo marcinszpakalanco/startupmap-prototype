@@ -37,10 +37,11 @@ its behaviour: states, keyboard, errors, motion and the Figma frame it comes fro
 
 ## Conventions
 
-- **Tokens.** The product is still on Serenity 1 (Serenity 2.0 comes with the next redesign). Every colour in
-  the CSS is a Serenity 1 variable, named after its Figma name: `Text/Primary` → `--text-primary`,
-  `Surface/BG-Secondary` → `--surface-bg-secondary`. Values Figma uses without a variable are collected at the
-  bottom of `tokens.css` as `--no-token-…`, with what they are for, so they are easy to replace later.
+- **Tokens.** The product is still on Serenity 1 (Serenity 2.0 comes with the next redesign). Every colour and
+  shadow in the CSS is a Serenity 1 variable or effect style, named after Figma: `Text/Primary` → `--text-primary`,
+  `Surface/BG-Secondary` → `--surface-bg-secondary`, effect `bottom/bottom 060 medium` → `--effect-bottom-060-medium`.
+  Nothing is invented: hover, selected, error and badge colours come from the state variants of the Serenity
+  components (button, text field, upload, table row, checkbox, badge).
 - **Motion.** Copilot uses the Serenity 2.0 motion patterns by name (`motion-enter-dialog`, `motion-exit-item`, …,
   in `src/copilot/styles/motion.css`). CMS animations are short keyframes in `src/cms/styles/motion.css`;
   each README names the closest Serenity 2.0 pattern (Enter/Pop, Enter/Dialog, Exit/Toast…).

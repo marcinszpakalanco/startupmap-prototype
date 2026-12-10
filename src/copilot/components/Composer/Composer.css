@@ -4,4 +4,4 @@
 .cp .composer textarea { flex: 1; border: 0; outline: 0; resize: none; font-family: var(--chat-font); font-size: 16px; line-height: 20px; color: var(--fg); background: transparent; }
 .cp .composer textarea::placeholder { color: var(--placeholder); }
 .cp .composer .row { display: flex; align-items: center; gap: 4px; }
-.cp .send { width: 40px; height: 40px; border-radius: 999px; background: var(--accent); display: grid; place-items: center; box-shadow: 0 1px 2px var(--border-08); }
+.cp .send { width: 40px; height: 40px; border-radius: 999px; background: var(--accent); display: grid; place-items: center; box-shadow: var(--effect-bottom-020-medium); }

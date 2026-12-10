@@ -2,7 +2,7 @@
 .overlay { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 8px; background: var(--opacity-bg-overlay); }
 .overlay[data-entering] { animation: fade-in 160ms var(--ease); }
 .overlay[data-exiting] { animation: fade-in 140ms var(--ease) reverse; }
-.dialog { width: 480px; max-width: 100%; background: var(--surface-bg-primary); border-radius: 16px; box-shadow: var(--shadow-dialog); outline: none; }
+.dialog { width: 480px; max-width: 100%; background: var(--surface-bg-primary); border-radius: 16px; box-shadow: var(--effect-center-060-medium); outline: none; }
 .dialog[data-entering] { animation: dialog-in 200ms var(--ease); }
 .dialog[data-exiting] { animation: dialog-in 140ms var(--ease) reverse; }
 .dialog-inner { position: relative; outline: none; }
@@ -11,5 +11,5 @@
 .dialog-close { position: absolute; top: 12px; right: 12px; }
 .dialog-content { padding: 8px 20px; display: flex; flex-direction: column; gap: 16px; }
 .dialog-text { margin: 0; font-size: 14px; line-height: 18px; letter-spacing: -0.45px; color: var(--text-secondary); }
-.dialog-text--20 { line-height: 20px; letter-spacing: 0; color: var(--no-token-zinc-600); }
+.dialog-text--20 { line-height: 20px; letter-spacing: 0; color: var(--text-secondary); }
 .dialog-bottom { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 20px; }

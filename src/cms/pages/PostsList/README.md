@@ -13,5 +13,5 @@ Figma "CMS / Home" (2:15709). Address: `/cms`.
 - Header checkbox selects every shown row; selected rows get a light blue tint.
 - Sync spins the icon for 0.9 s and updates the time.
 - A post you created or edited appears at the top with a short blue highlight (1.6 s) when you come back from the editor.
-- Status badge colours (Figma raw values, no Serenity 1 token): Previewed / Published green, Draft violet, Archived grey, Scheduled blue, Unpublished changes yellow.
+- Status badges use the Serenity 1 badge variants (pastelle): Previewed / Published green, Draft violet, Archived gray light, Type / Fund blue light, Unpublished changes yellow. Checkbox and row colours follow the Serenity checkbox and table row variants (hover `--surface-bg-secondary`, selected `--surface-highlight-silent`, new `--surface-attentive-silent`).
 - Below 1100 the sync time hides; below 860 the tabs hide.
