@@ -36,6 +36,8 @@ export function CopilotPage({ onNavigate }) {
   useEffect(() => { setCollapsed(!wide); }, [wide]);
   useEffect(() => { if (!sheet) setDrawer(false); }, [sheet]);
   useLayoutEffect(() => { if (chatRef.current) chatRef.current.scrollTop = chatRef.current.scrollHeight; }, [currentId]); // opens on the latest message, as in Figma
+  // #toast shows the rename toast and keeps it until × (for review)
+  useEffect(() => { if (location.hash === '#toast') setToast({ k: 1, text: 'Q3 LP letter draft was renamed', icon: 'toast_edit' }); }, []);
   useEffect(() => { const i = navRenameRef.current; if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, [navEditId]);
 
   const showToast = (text, icon = 'toast_trash') => {

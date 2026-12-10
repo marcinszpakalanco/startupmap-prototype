@@ -39,6 +39,7 @@ export const PRESETS = {
   'menu-draft': { post: FILLED, menu: true },
   'menu-published': { post: PUBLISHED, menu: true },
   'publish-blocked': { post: EMPTY_POST, dialog: 'blocked' },
+  'delete-confirm': { post: PUBLISHED, dialog: 'delete' },
   'share-off': { post: PUBLISHED, dialog: 'share' },
   'share-on': { post: { ...PUBLISHED, share: { on: true, link: LINK, viewers: [] } }, dialog: 'share' },
   'share-viewers': { post: { ...PUBLISHED, share: { on: true, link: LINK, viewers: VIEWERS } }, dialog: 'share' },
@@ -56,7 +57,7 @@ export const SCENARIOS = [
   { group: 'Funds', items: [['funds-open', 'List opens'], ['funds-empty-lps', 'No fund = every LP'], ['funds-many', 'Many funds']] },
   { group: 'URL', items: [['url-open', 'Edit the URL'], ['url-taken', 'Already used → suggestions'], ['url-locked', 'Locked'], ['url-auto-locked', 'Auto URL locked']] },
   { group: 'Tags', items: [['tags-open', 'List opens']] },
-  { group: 'Top bar & actions', items: [['menu-draft', 'Post actions (draft)'], ['publish-blocked', 'Publish blocked'], ['scheduled', 'Scheduled'], ['published', 'Published'], ['published-changes', 'Unpublished changes']] },
+  { group: 'Top bar & actions', items: [['menu-draft', 'Post actions (draft)'], ['publish-blocked', 'Publish blocked'], ['delete-confirm', 'Delete post'], ['scheduled', 'Scheduled'], ['published', 'Published'], ['published-changes', 'Unpublished changes']] },
   { group: 'Share with a prospect', items: [['menu-published', '⋮ → Share'], ['share-off', 'Sharing off'], ['share-on', 'Sharing on'], ['share-viewers', 'Viewer list'], ['share-off-confirm', 'Turn sharing off']] },
   { group: 'Prospect', items: [['gate', 'Email gate'], ['gate-error', 'Invalid email'], ['unlocked', 'Post unlocked'], ['inactive', 'Link turned off']] },
 ];

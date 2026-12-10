@@ -12,7 +12,7 @@ copilot/
 ```
 
 ## Page behaviour
-- Opens on the first chat, scrolled to the latest message. `#chat-c3` opens a chat, `#all-chats` opens the dialog.
+- Opens on the first chat, scrolled to the latest message. `#chat-c3` opens a chat, `#all-chats` opens the dialog, `#toast` shows a toast until ×.
 - Sidebar: 221 wide from 1440, a 56 px rail from 1024 to 1439 (SR-039), a drawer below 1024 (☰ in the top bar; Esc, × or a click outside closes it).
 - The 10 latest chats are in the sidebar; "View all" opens All chats.
 - Rename / delete from the sidebar or the dialog shows a toast: "<chat> was renamed / was deleted" (5 s).
