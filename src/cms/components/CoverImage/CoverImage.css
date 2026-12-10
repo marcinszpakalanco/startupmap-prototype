@@ -1,0 +1,22 @@
+/* Cover image (Figma 679:12414). Upload box = Serenity "upload" (variant image); cover = "cover photo" (uploading);
+   buttons = "button: icon" alternative 40, full rounded. Between the properties and the text: 24 px above, 36 px below. */
+.cover-slot { margin-top: 24px; }
+.cover-slot + .blocks { margin-top: 36px; }
+.cover-upload { width: 100%; height: 160px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 8px; border: 1px dashed var(--border-16); border-radius: 8px; background: var(--surface-bg-primary); color: var(--icon-secondary); font: inherit; cursor: pointer; transition: background-color 160ms var(--ease), border-color 160ms var(--ease); }
+.cover-upload span { font-size: 16px; line-height: 20px; letter-spacing: -0.5px; color: var(--text-tertiary); }
+.cover-upload:hover, .cover-upload.is-drag { background: var(--surface-highlight-silent); border: 1px solid var(--border-interactive); }   /* upload: hover */
+.cover-upload:focus-visible { outline: 2px solid var(--text-interactive); outline-offset: 2px; }
+.cover-photo { position: relative; height: 296px; border-radius: 8px; overflow: hidden; background: var(--surface-bg-secondary); outline: none; animation: fade-in 200ms var(--ease); }
+.cover-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.04); transition: filter 120ms linear; }
+.cover-photo:not(.is-busy) img { transform: none; transition: filter 240ms var(--ease), transform 240ms var(--ease); }
+.cover-badge { position: absolute; right: 16px; bottom: 16px; height: 28px; display: inline-flex; align-items: center; gap: 4px; padding: 5px 8px; border-radius: 8px; background: var(--opacity-64); font-size: 14px; line-height: 18px; letter-spacing: -0.45px; color: var(--text-inverted); font-variant-numeric: tabular-nums; }
+.cover-progress-track { stroke: var(--opacity-12-inverted); }
+.cover-progress-bar { stroke: var(--icon-inverted); transition: stroke-dasharray 120ms linear; }
+.cover-progress-spin { stroke: var(--icon-inverted); transform-origin: 8px 8px; animation: spin 800ms linear infinite; }
+.cover-photo-actions { position: absolute; top: 16px; right: 16px; display: flex; gap: 8px; opacity: 0; transition: opacity 160ms var(--ease); }
+.cover-photo:hover .cover-photo-actions, .cover-photo:focus-within .cover-photo-actions, .cover-photo.is-editing .cover-photo-actions { opacity: 1; }
+.cover-photo-btn { width: 40px; height: 40px; border-radius: 999px; border: 0; padding: 0; display: grid; place-items: center; background: var(--button-surface-alternative); color: var(--button-content-alternative); box-shadow: var(--effect-center-040-medium); cursor: pointer; transition: background-color 120ms var(--ease), transform 80ms var(--ease); }
+.cover-photo-btn[data-hovered] { background: var(--button-surface-alternative-hover); }
+.cover-photo-btn[data-pressed] { transform: scale(0.96); }
+.cover-photo-btn[data-focus-visible] { outline: 2px solid var(--text-interactive); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .cover-photo img, .cover-progress-bar { transition: none; } }

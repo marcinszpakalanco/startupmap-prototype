@@ -5,10 +5,11 @@ Figma: section 603:7456 (properties, top bar, actions, sharing) and "Post creati
 1. Posts list → **+** → empty post: toolbar "Add new entity", cursor in "Title" (32/42), the properties section, "Start writing here...".
 2. Type the title: the toolbar title, the Auto URL and the autosave text follow.
 3. Pick an author, a date, funds, tags in the properties section (see `components/PostProperties`).
-4. Write the body; "/" on a new line adds a Section or an Image (see `components/Blocks`).
-5. Image: upload → hover → Edit with AI → describe → the edited image.
-6. ⋮ → Schedule… → pick a date and time → Schedule (see `components/ScheduleDialog`), or Publish now.
-7. ← back: the post is at the top of the list.
+4. Add a cover image in the box under the properties (see `components/CoverImage`).
+5. Write the body; "/" on a new line adds a Section or an Image (see `components/Blocks`).
+6. Image: upload → hover → Edit with AI → describe → the edited image.
+7. ⋮ → Schedule… → pick a date and time → Schedule (see `components/ScheduleDialog`), or Publish now.
+8. ← back: the post is at the top of the list.
 
 ## What this page owns
 - The post state (via `setPost`), which property editor, dialog, side panel and lightbox is open.

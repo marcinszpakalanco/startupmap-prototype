@@ -9,6 +9,7 @@ import { Nav } from '../../components/Nav/Nav.jsx';
 import { PostToolbar } from '../../components/PostToolbar/PostToolbar.jsx';
 import { PostProperties, currentSlug } from '../../components/PostProperties/PostProperties.jsx';
 import { Blocks } from '../../components/Blocks/Blocks.jsx';
+import { CoverImage } from '../../components/CoverImage/CoverImage.jsx';
 import { DialogBox } from '../../components/Dialog/DialogBox.jsx';
 import { ShareDialog } from '../../components/ShareDialog/ShareDialog.jsx';
 import { ScheduleDialog } from '../../components/ScheduleDialog/ScheduleDialog.jsx';
@@ -66,8 +67,14 @@ export function PostEditor({ post, setPost, preset, toast, go, onNavigate, onBac
     setPost((p) => ({ ...p, date: d, status: 'published', dirty: false }));
     toast(`Scheduled for ${fmtDate(d)}`);
   };
+  const setCover = (fn) => setPost((p) => ({ ...p, cover: typeof fn === 'function' ? fn(p.cover) : fn, dirty: p.status === 'published' ? true : p.dirty }));
   const editImageWithAi = () => {
     const id = editImage;
+    if (id === 'cover') {
+      setCover((c) => ({ ...c, generating: true }));
+      setTimeout(() => { setCover((c) => c && { ...c, generating: false, src: IMAGES.robot }); toast('Cover updated'); }, AI_EDIT_MS);
+      return;
+    }
     const setB = (patch) => setPost((p) => ({ ...p, blocks: p.blocks.map((b) => (b.id === id ? { ...b, ...patch } : b)) }));
     setB({ generating: true });
     setTimeout(() => { setB({ generating: false, src: IMAGES.robot }); toast('Image updated'); }, AI_EDIT_MS);
@@ -87,6 +94,7 @@ export function PostEditor({ post, setPost, preset, toast, go, onNavigate, onBac
             onChange={(e) => update({ title: e.target.value.replace(/\n/g, ''), slug: post.locked ? currentSlug(post) : post.slug })} />
           <PostProperties post={post} setPost={setPost} update={update} editing={editing} setEditing={setEditing} isPub={isPub}
             urlDraft={preset.urlDraft} urlSubmit={preset.urlSubmit} />
+          <CoverImage cover={post.cover || null} setCover={setCover} onEdit={() => setEditImage('cover')} editing={editImage === 'cover'} paused={!!preset.coverPaused} />
           <Blocks blocks={post.blocks} setBlocks={setBlocks} toast={toast} editingImageId={editImage} onEditImage={setEditImage} onOpenImage={setLightbox} />
         </main>
       </div>
@@ -104,7 +112,7 @@ export function PostEditor({ post, setPost, preset, toast, go, onNavigate, onBac
       <ShareDialog post={post} setPost={setPost} dialog={dialog} setDialog={setDialog} toast={toast} onOpenLink={() => go('gate')} />
       <ScheduleDialog isOpen={dialog === 'schedule'} value={post.date} onClose={() => setDialog(null)} onSchedule={schedule} />
 
-      {editImage && <EditImagePanel block={post.blocks.find((b) => b.id === editImage)} onClose={() => setEditImage(null)} onSubmit={editImageWithAi} />}
+      {editImage && <EditImagePanel block={editImage === 'cover' ? post.cover : post.blocks.find((b) => b.id === editImage)} onClose={() => setEditImage(null)} onSubmit={editImageWithAi} />}
       {lightbox && <Lightbox src={lightbox} onClose={() => setLightbox(null)} />}
     </div>
   );

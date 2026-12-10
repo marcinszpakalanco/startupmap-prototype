@@ -71,6 +71,7 @@
   --opacity-10: rgba(0, 0, 0, 0.10);
   --opacity-12-inverted: rgba(255, 255, 255, 0.12);
   --opacity-48: rgba(0, 0, 0, 0.48);
+  --opacity-64: rgba(0, 0, 0, 0.64);      /* cover photo badge */
   --opacity-80: rgba(0, 0, 0, 0.80);
   --opacity-88: rgba(0, 0, 0, 0.88);
   --opacity-96: rgba(0, 0, 0, 0.96);
@@ -105,6 +106,7 @@
   --effect-bottom-020-medium: 0 1px 2px rgba(0, 0, 0, 0.08);
   --effect-bottom-060-medium: 0 4px 12px rgba(0, 0, 0, 0.05);   /* menus, dropdowns */
   --effect-bottom-060-loud: 0 4px 12px rgba(0, 0, 0, 0.12);     /* toast */
+  --effect-center-040-medium: 0 0 10px rgba(0, 0, 0, 0.08);     /* cover photo buttons */
   --effect-center-050-medium: 0 0 14px rgba(0, 0, 0, 0.08);     /* date picker, snackbar, image buttons */
   --effect-center-060-medium: 0 0 12px rgba(0, 0, 0, 0.08);     /* dialog */
   --effect-center-070-loud: 0 0 40px rgba(0, 0, 0, 0.12);       /* dropdown (Copilot row menu) */

@@ -15,6 +15,9 @@ export const PRESETS = {
   'image-added': { post: { ...WRITTEN, blocks: bodyBlocks([{ id: 'b1', type: 'image', text: CAPTION, src: IMAGES.machine }]) } },
   'image-edit': { post: { ...WRITTEN, blocks: bodyBlocks([{ id: 'b1', type: 'image', text: CAPTION, src: IMAGES.machine }]) }, editImage: 'b1' },
   'image-edited': { post: { ...WRITTEN, blocks: bodyBlocks([{ id: 'b1', type: 'image', text: CAPTION, src: IMAGES.robot }]) } },
+  'cover-empty': { post: WRITTEN },
+  'cover-uploading': { post: { ...WRITTEN, cover: { src: IMAGES.cover, progress: 0.37 } }, coverPaused: true },
+  'cover-added': { post: { ...WRITTEN, cover: { src: IMAGES.cover, progress: 1 } } },
   'schedule-post': { post: { ...WRITTEN, author: 'ee', blocks: bodyBlocks([{ id: 'b1', type: 'image', text: CAPTION, src: IMAGES.robot }]) }, dialog: 'schedule' },
   editor: { post: EMPTY_POST },
   'author-open': { post: EMPTY_POST, editing: 'author' },
@@ -50,7 +53,7 @@ export const PRESETS = {
   inactive: { post: PUBLISHED, screen: 'inactive' },
 };
 export const SCENARIOS = [
-  { group: 'New post', items: [['list', 'Posts list'], ['new', 'New post (empty)'], ['new-written', 'Title and text typed'], ['new-slash', '“/” block menu'], ['new-section', 'Section block'], ['image-upload', 'Image — upload'], ['image-added', 'Image added'], ['image-edit', 'Edit image with AI'], ['image-edited', 'Image edited'], ['schedule-post', 'Schedule post']] },
+  { group: 'New post', items: [['list', 'Posts list'], ['new', 'New post (empty)'], ['new-written', 'Title and text typed'], ['new-slash', '“/” block menu'], ['new-section', 'Section block'], ['image-upload', 'Image — upload'], ['image-added', 'Image added'], ['image-edit', 'Edit image with AI'], ['image-edited', 'Image edited'], ['cover-empty', 'Cover — upload box'], ['cover-uploading', 'Cover — uploading'], ['cover-added', 'Cover added'], ['schedule-post', 'Schedule post']] },
   { group: 'Editor', items: [['editor', 'All properties empty'], ['filled-draft', 'All properties filled']] },
   { group: 'Author', items: [['author-open', 'List opens'], ['author-change', 'Change or remove']] },
   { group: 'Date', items: [['date-open', 'Picker opens'], ['date-scheduled', 'Future date → Scheduled'], ['date-backdated', 'Past date (backdated)'], ['date-republish', 'Published, date changed']] },

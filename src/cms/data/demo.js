@@ -29,6 +29,7 @@ export const VIEWERS = [
 export const IMAGES = {
   machine: `${import.meta.env.BASE_URL}images/medvision-machine.jpg`,
   robot: `${import.meta.env.BASE_URL}images/medvision-robot.jpg`, // the result of "Edit image with AI"
+  cover: `${import.meta.env.BASE_URL}images/cover-robot.jpg`,     // cover image in the Figma proposal
 };
 export const CAPTION = 'Artificial intelligence is reshaping industries at an unprecedented pace — from robotics to healthcare to creative tools. This image captures the tension at the heart of that shift: a sleek humanoid form still tethered by physical wiring, a reminder that even the most advanced AI remains grounded in hardware and human engineering.';
 
