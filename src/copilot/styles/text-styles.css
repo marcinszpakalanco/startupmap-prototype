@@ -9,5 +9,3 @@
 .cp .title h1, .cp .dlg-head h2 { letter-spacing: 0; }
 /* UI Text/UI 16 Regular: 16/20, -2% */
 .cp .composer textarea { font-family: var(--font); font-size: 16px; line-height: 20px; letter-spacing: -0.32px; }
-/* Label/Medium (toast): 16/20, -0.10px */
-.cp .toast .label { letter-spacing: -0.10px; }

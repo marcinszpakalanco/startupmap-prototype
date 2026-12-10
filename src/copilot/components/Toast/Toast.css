@@ -1,4 +1,7 @@
-.cp .toast { position: fixed; z-index: 40; top: calc(40px + env(safe-area-inset-top, 0px)); left: 50%; translate: -50% 0; width: min(440px, calc(100% - 32px)); height: 56px; display: flex; align-items: center; gap: 12px; padding: 12px; background: var(--opacity-96); color: var(--text-inverted); border-radius: 12px; box-shadow: inset 0 0 0 1px var(--border-08), var(--effect-bottom-060-loud); }
-.cp .toast .label { flex: 1; min-width: 0; font-size: 16px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.cp .toast .ib32 { border-radius: 9999px; }
+/* Serenity 1 "snackbar", class=contrast: 358 × 48, padding 8/8/8/12, radius 8, fill Opacity/80, border Border/08,
+   icon 20 (Icon/Inverted) + 10 gap, text 13/16 Text/Inverted, ghost close button 32. At the top of the screen. */
+.cp .toast { position: fixed; z-index: 40; top: calc(40px + env(safe-area-inset-top, 0px)); left: 50%; translate: -50% 0; width: min(358px, calc(100% - 32px)); height: 48px; display: flex; align-items: center; padding: 8px 8px 8px 12px; background: var(--opacity-80); border-radius: 8px; box-shadow: inset 0 0 0 1px var(--border-08); }
+.cp .toast .toast-icon { display: grid; place-items: center; width: 20px; height: 20px; flex: none; margin-right: 10px; color: var(--icon-inverted); }
+.cp .toast .label { flex: 1; min-width: 0; padding-right: 8px; font-size: 13px; line-height: 16px; letter-spacing: -0.4px; color: var(--text-inverted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cp .toast .ib32 { border-radius: 9999px; color: var(--icon-inverted); }
 .cp .toast .ib32:hover { background: var(--opacity-12-inverted); }

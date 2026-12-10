@@ -3,7 +3,8 @@
    Values were read from the Serenity 1 libraries (Serenity: Foundations, Serenity: Components, Serenity 1.0: Styles;
    light mode, Dec 10, 2026). Nothing here is invented: hover, selected and error colours come from the state
    variants of the Serenity components (button, text field, upload, table row, checkbox, badge…).
-   The product moves to Serenity 2.0 in its next version. */
+   The product moves to Serenity 2.0 in its next version.
+   One exception, outside this file: the Copilot logo tile (src/copilot/styles/variables.css, --logo-bg). */
 :root {
   /* Text */
   --text-primary: #0a0a0a;
@@ -33,7 +34,6 @@
   --surface-highlight: #516dff;
   --surface-highlight-medium: #e5eafd;
   --surface-positive-medium: #dff2e5;
-  --surface-02: #f3f3f3;
   --surface-highlight-silent: #e9eff9;     /* table row selected, upload hover */
   --surface-attentive-silent: #fff7e0;     /* table row new */
   --surface-critical: #cd3535;

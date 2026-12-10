@@ -7,7 +7,7 @@
   color-scheme: light;
   --bg: var(--surface-bg-primary);
   --side: var(--surface-bg-secondary);
-  --logo-bg: var(--surface-02);
+  --logo-bg: rgba(149, 149, 159, 0.10); /* the one colour that is not a Serenity token: logo tile, kept from the Copilot Figma (Marcin, Dec 10, 2026) */
   --fg: var(--text-primary);
   --fg-2: var(--text-secondary);
   --fg-3: var(--text-tertiary);

@@ -37,11 +37,11 @@ export function CopilotPage({ onNavigate }) {
   useEffect(() => { if (!sheet) setDrawer(false); }, [sheet]);
   useLayoutEffect(() => { if (chatRef.current) chatRef.current.scrollTop = chatRef.current.scrollHeight; }, [currentId]); // opens on the latest message, as in Figma
   // #toast shows the rename toast and keeps it until × (for review)
-  useEffect(() => { if (location.hash === '#toast') setToast({ k: 1, text: 'Q3 LP letter draft was renamed', icon: 'toast_edit' }); }, []);
+  useEffect(() => { if (location.hash === '#toast') setToast({ k: 1, text: 'Q3 LP letter draft was renamed' }); }, []);
   useEffect(() => { const i = navRenameRef.current; if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, [navEditId]);
 
-  const showToast = (text, icon = 'toast_trash') => {
-    clearTimeout(toastTimer.current); const k = Date.now(); setToast({ k, text, icon });
+  const showToast = (text) => {
+    clearTimeout(toastTimer.current); const k = Date.now(); setToast({ k, text });
     toastTimer.current = setTimeout(() => hideToast(k), TOAST_MS);
   };
   const hideToast = (k) => exitThen(toastRef.current, () => setToast((t) => (t && (!k || t.k === k) ? null : t)));
@@ -52,7 +52,7 @@ export function CopilotPage({ onNavigate }) {
     exitThen(sideRef.current, () => { setDrawer(false); sideRef.current?.classList.remove('is-exiting'); then && then(); });
   };
   const openChat = (id) => { if (chats.some((c) => c.id === id)) setCurrentId(id); };
-  const rename = (id, v) => { const c = chats.find((x) => x.id === id); if (!c || v === c.title) return; setChats((cs) => cs.map((x) => (x.id === id ? { ...x, title: v } : x))); showToast(`${c.title} was renamed`, 'toast_edit'); };
+  const rename = (id, v) => { const c = chats.find((x) => x.id === id); if (!c || v === c.title) return; setChats((cs) => cs.map((x) => (x.id === id ? { ...x, title: v } : x))); showToast(`${c.title} was renamed`); };
   const removeChat = (id) => {
     const c = chats.find((x) => x.id === id); if (!c) return;
     const rest = chats.filter((x) => x.id !== id);
